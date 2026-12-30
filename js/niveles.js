@@ -5,9 +5,11 @@
    cambiarse nunca: con él se guardan las estrellas.
 
    isla:  dibujo del mapa. Vale: palmera, caracola, balsa, muelle,
-          coral, pinos, volcan, columnas, hielo, corona
+          coral, pinos, volcan, columnas, hielo, corona,
+          puente, espejo, reloj, tentaculo, luna
    Cada prueba: { tipo, titulo, texto, pistas: [..], explica, ...datos }
-   Los tipos disponibles están en js/pruebas.js
+   Los tipos disponibles están en js/pruebas.js y js/pruebas-mar.js
+   Opcionales del nivel: final (título al acabarlo) y alAcabar (frase)
    ============================================================ */
 const NIVELES = (() => {
   const g = FIG.grupo, t = FIG.trazos;
@@ -353,7 +355,8 @@ const NIVELES = (() => {
     },
     {
       id: 'gran-faro', nombre: 'El Gran Faro', isla: 'corona', arena: '#ffe7a8', monte: '#4aa58a',
-      frase: 'La última luz de esta travesía.',
+      frase: 'La luz más alta de la primera travesía.',
+      final: '¡El Gran Faro está encendido!', alAcabar: 'Su luz llega más lejos que ninguna: han aparecido cinco islas nuevas.',
       pruebas: [
         {
           tipo: 'senales', titulo: 'El código de banderas', largo: 4, intentos: 8,
@@ -390,6 +393,257 @@ const NIVELES = (() => {
           texto: 'Cada letra es una cifra distinta y ninguna palabra empieza por cero. ¿Qué número es OLAS?', suma: ['SOL', 'ISLA', 'OLAS'],
           pistas: ['O es justo una más que I. Eso obliga a que haya acarreo.', 'La A vale 1.', 'La L vale 7.'],
           explica: 'SOL es 847 e ISLA es 3871. 847 + 3871 = 4718, que es OLAS. Has encendido el Gran Faro.'
+        }
+      ]
+    },
+    {
+      id: 'istmo-puentes', nombre: 'Istmo de los Puentes', isla: 'puente', arena: '#f2cf93', monte: '#6fae5c',
+      frase: 'Empieza la segunda travesía. Todo está por unir.',
+      pruebas: [
+        {
+          tipo: 'puentes', titulo: 'Islotes comunicados',
+          texto: 'Une los islotes con puentes. Cada número dice cuántos puentes salen de ahí. Entre dos islotes caben dos como mucho, no se pueden cruzar y al final todos deben quedar comunicados.',
+          islas: [[2, 2, 7], [0, 2, 5], [2, 4, 4], [0, 0, 2], [0, 4, 2], [4, 4, 4], [4, 2, 3], [2, 0, 3]],
+          pistas: ['El islote del centro necesita 7 y solo tiene cuatro vecinos: casi todos sus puentes son dobles.', 'El 4 de la esquina de abajo a la derecha solo tiene dos vecinos: dobles con los dos.'],
+          explica: 'Se empieza por los islotes que casi no tienen elección: un 4 con dos vecinos o un 7 con cuatro.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'El viajero de papel', modo: 'txt', valor: ['MAPA', 'UN MAPA', 'EL MAPA', 'UN PLANO', 'PLANO'],
+          texto: 'Tengo ríos sin agua, bosques sin árboles y ciudades sin casas. ¿Qué soy?',
+          pistas: ['Un capitán no zarpa sin mí.', 'Se me puede doblar y guardar en un cajón.'],
+          explica: 'Un mapa: ahí los ríos, los bosques y las ciudades son solo dibujos.'
+        },
+        {
+          tipo: 'imagen', titulo: 'La postal rota', n: 4,
+          texto: 'Recompón la postal. Las piezas están cambiadas de sitio y algunas también giradas.',
+          pistas: ['Empieza por el faro: su torre ocupa varias piezas de la derecha.', 'La luna va arriba a la izquierda. El fondo del mar, con su pez y su pulpo, abajo.'],
+          explica: 'Como en cualquier rompecabezas, conviene empezar por lo que más se reconoce y dejar el cielo y el mar para el final.'
+        },
+        {
+          tipo: 'laberinto', titulo: 'Canales de piedra',
+          texto: 'Lleva el barco desde la esquina de arriba hasta el faro.',
+          plano: ['###################', '#S#...#.....#.....#', '#.#.#.###.#.#.###.#', '#.#.#.....#.#.#...#', '#.#.#######.###.#.#', '#...#.......#...#.#', '#####.#######.###.#', '#...#.#.......#...#', '#.#.#.###.#####.###', '#.#...#...#...#...#', '#.#####.###.#.###.#', '#.....#.#...#...#.#', '###.#.#.#.#####.#.#', '#...#.#.#.....#...#', '#.###.#.###.#.#####', '#.#...#...#.#...#.#', '#.#.#.###.#.#.#.#.#', '#.........#...#..M#', '###################'],
+          pistas: ['Prueba a buscar el camino al revés, desde el faro.', 'Desde el faro se sale hacia la izquierda y enseguida hacia arriba.'],
+          explica: 'Muchos laberintos se ven más claros empezando por el final: suele haber menos desvíos.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'Las letras del ancla', modo: 'txt', valor: ['D', 'DIEZ'], ejemplo: 'Letra',
+          texto: '¿Qué letra va después?', serie: ['U', 'D', 'T', 'C', 'C', 'S', 'S', 'O', 'N', '?'],
+          pistas: ['No es una clave secreta: la recitas desde pequeño.', 'Cada letra es la inicial de una palabra. La primera es «uno».'],
+          explica: 'Son las iniciales de uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve… y diez.'
+        },
+        {
+          tipo: 'atasco', titulo: 'El gran embotellamiento',
+          texto: 'El atasco más largo hasta ahora. Saca el barco rojo.',
+          tablero: 'CC...G..EEEGAAIK.G..IK..J.FFBBJDDDHH', minimo: 19,
+          pistas: ['Empieza por los barcos de abajo: los horizontales tienen que apartarse hacia la izquierda.', 'El barco vertical largo de la derecha tiene que acabar abajo del todo.'],
+          explica: 'Cuando un atasco es tan largo, ayuda fijarse metas pequeñas: primero liberar una fila, luego una columna.'
+        }
+      ]
+    },
+    {
+      id: 'bahia-espejos', nombre: 'Bahía de los Espejos', isla: 'espejo', arena: '#f6dcc0', monte: '#58b7c4',
+      frase: 'Nada está donde parece.',
+      pruebas: [
+        {
+          tipo: 'espejos', titulo: 'La luz que dobla', entrada: 3, espejos: 4,
+          texto: 'Coloca cuatro espejos para que la luz del faro pase por todos los barcos. La luz atraviesa los barcos, pero las rocas la paran.',
+          tablero: ['#....', '...B.', '.B.#B', '..#..', '.B...'], sol: '6/ 9\\ 16/ 24/',
+          pistas: ['El primer espejo va en la fila del faro, en la segunda casilla, y manda la luz hacia arriba.', 'Desde ahí la luz da una vuelta: arriba, derecha, abajo e izquierda.'],
+          explica: 'La luz sube, va a la derecha, baja y vuelve por la última fila: cuatro giros y cuatro espejos.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'El reloj del espejo', modo: 'txt', valor: ['7:25', '7 25', '07:25', '0725', '19:25', '1925', '7,25'], ejemplo: 'Ejemplo: 3:40', grafico: FIG.reloj(4, 35),
+          texto: 'Así se ve un reloj de pared reflejado en un espejo. ¿Qué hora es de verdad?',
+          pistas: ['El espejo cambia la derecha por la izquierda, pero no lo de arriba por lo de abajo.', 'La aguja larga parece estar en las 7; en realidad está en las 5.'],
+          explica: 'Reflejado marca las 4:35. La hora real y la reflejada siempre suman 12: 12:00 menos 4:35 son las 7:25.'
+        },
+        {
+          tipo: 'escollos', titulo: 'Escollos bajo el agua', escollos: 8,
+          texto: 'Cada número dice cuántos escollos hay en las ocho casillas que lo rodean. Marca los ocho. En las casillas con número no hay ninguno.',
+          tablero: ['0.....', '.2...0', '.12.2.', '..0...', '..13..', '.0...3'],
+          pistas: ['Alrededor de un 0 todo es agua libre: márcala primero.', 'El 3 de la esquina de abajo a la derecha solo tiene tres vecinas.'],
+          explica: 'Los ceros y las esquinas dan las primeras certezas, y cada una de ellas abre la siguiente.'
+        },
+        {
+          tipo: 'opcion', titulo: 'El dibujo imposible', figuras: true,
+          texto: 'Tres de estos dibujos se pueden hacer sin levantar el lápiz ni repetir línea. ¿Cuál es imposible?',
+          opciones: [
+            FIG.red([[15, 15], [85, 15], [85, 85], [15, 85], [50, 50]], [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4], [2, 4], [3, 4]]),
+            FIG.red([[18, 88], [82, 88], [82, 40], [18, 40], [50, 12]], [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [3, 4], [4, 2]]),
+            FIG.red([[50, 10], [90, 40], [75, 88], [25, 88], [10, 40]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [0, 2], [2, 4], [4, 1], [1, 3], [3, 0]]),
+            FIG.red([[50, 12], [90, 84], [10, 84], [70, 48], [50, 84], [30, 48]], [[0, 3], [3, 1], [1, 4], [4, 2], [2, 5], [5, 0], [3, 4], [4, 5], [5, 3]])
+          ], correcta: 0,
+          nombres: ['Cuadrado con sus dos diagonales, que se unen en un punto central', 'Sobre abierto', 'Pentágono con una estrella dentro', 'Triángulo con otro triángulo dentro'],
+          pistas: ['Cuenta cuántas líneas llegan a cada punto.', 'Solo puede haber dos puntos con un número impar de líneas: el de salida y el de llegada.'],
+          explica: 'En el cuadrado, a las cuatro esquinas llegan tres líneas. Con más de dos puntos impares no hay manera.'
+        },
+        {
+          tipo: 'ordenar', titulo: 'Las guardias de la noche',
+          texto: 'Seis fareros se reparten la noche. Ponlos en el orden en que hacen guardia.',
+          extremos: ['Primera guardia', 'Última'], dibujo: 'farero',
+          items: [
+            { id: 'G', nombre: 'Gael', color: '#e8412f' }, { id: 'H', nombre: 'Hugo', color: '#2f6fde' }, { id: 'I', nombre: 'Inés', color: '#ffc93c' },
+            { id: 'J', nombre: 'Jana', color: '#3fa85b' }, { id: 'L', nombre: 'Lía', color: '#9b59d0' }, { id: 'M', nombre: 'Marco', color: '#ff8a3c' }
+          ],
+          solucion: 'IJGLMH',
+          claves: ['Lía hace la guardia entre Gael y Marco: uno va justo antes que ella y el otro, justo después.', 'Entre Jana y Hugo hay tantos fareros como entre Inés y Marco.', 'Hugo va después que Gael, pero no justo después.', 'Jana va antes que Marco.'],
+          pistas: ['Gael, Lía y Marco van seguidos, en ese orden o al revés.', 'Hugo hace la última guardia.', 'Inés hace la primera.'],
+          explica: 'Gael, Lía y Marco forman un bloque. Al probar sus sitios, la segunda clave solo cuadra con Inés, Jana, Gael, Lía, Marco y Hugo.'
+        },
+        {
+          tipo: 'memoria', titulo: 'Reflejos en la bahía', desde: 5, hasta: 8,
+          texto: 'Las boyas vuelven, con secuencias más largas. Repite cada una.',
+          pistas: ['Parte la secuencia en grupos de tres y ponles ritmo, como a un número de teléfono.'],
+          explica: 'La memoria inmediata guarda unos siete elementos. Al agruparlos caben más.'
+        }
+      ]
+    },
+    {
+      id: 'isla-relojero', nombre: 'Isla del Relojero', isla: 'reloj', arena: '#ecc99a', monte: '#a77fc0',
+      frase: 'Cada pieza tiene su sitio y su hora.',
+      pruebas: [
+        {
+          tipo: 'encaja', titulo: 'La caja del relojero',
+          texto: 'Coloca las ocho piezas para llenar la caja sin dejar huecos. En las casillas oscuras no va nada.',
+          dibujo: ['abbccc', 'abbcdd', 'aeefdd', 'aeefdg', '#heffg', 'hhef#g'],
+          pistas: ['La pieza cuadrada va arriba, y a su izquierda hay una barra de pie.', 'La barra de cuatro va de pie en la primera columna, desde la esquina de arriba.'],
+          explica: 'Los rincones y los huecos estrechos mandan: solo unas pocas piezas llegan hasta ellos.'
+        },
+        {
+          tipo: 'opcion', titulo: 'Las esferas', figuras: true, grafico: FIG.matriz([2, 3, 5, 4, 6, 10, 6, 9, null].map(h => h && FIG.esfera(h))),
+          texto: '¿Qué esfera completa el cuadro?',
+          opciones: [3, 12, 9, 5, 1, 6].map(h => FIG.svg(FIG.esfera(h))), correcta: 0,
+          nombres: ['Aguja a las 3', 'Aguja a las 12', 'Aguja a las 9', 'Aguja a las 5', 'Aguja a la 1', 'Aguja a las 6'],
+          pistas: ['Escribe la hora que marca cada esfera y mira las filas.', 'La tercera es la suma de las otras dos. ¿Y qué hace un reloj al pasar de las 12?'],
+          explica: 'La tercera esfera suma las otras dos: 2 + 3 = 5 y 4 + 6 = 10. En la última, 6 + 9 = 15, que en un reloj son las 3.'
+        },
+        {
+          tipo: 'nonograma', titulo: 'El grabado de la tapa',
+          dibujo: ['....##....', '...#..#...', '....##....', '..######..', '....##....', '#...##...#', '##..##..##', '.##.##.##.', '..######..', '....##....'],
+          texto: 'Diez por diez. Los números dicen cuántas casillas seguidas van pintadas en cada fila y columna.',
+          pistas: ['El dibujo es simétrico: lo que deduzcas a un lado vale para el otro.', 'En las filas con «2 2 2» o con un 6 hay casillas centrales seguras.'],
+          explica: 'Era un ancla. La simetría permite trabajar solo la mitad.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'Agujas que se encuentran', modo: 'num', valor: ['22'], unidad: 'veces',
+          texto: '¿Cuántas veces al día, en 24 horas, coinciden exactamente una encima de la otra la aguja de las horas y la de los minutos?',
+          pistas: ['No son 24. ¿Qué pasa entre las 11 y la 1?', 'Entre las 11 y la 1 solo coinciden una vez: a las 12 en punto.'],
+          explica: 'Cada 12 horas coinciden 11 veces, porque entre las 11 y la 1 solo hay un encuentro. En un día, 22.'
+        },
+        {
+          tipo: 'laberinto', titulo: 'Las dos llaves',
+          texto: 'Hay dos puertas cerradas. Recoge la llave de cada una, con su mismo número, y llega al faro.',
+          plano: ['###################', '#S#.........#..b#.#', '#.#.#.#####.#.#.#.#', '#...#...#.....#.#.#', '#.#####.#######.#.#', '#...#...#.....#.#.#', '#.###.#.#.###.#.#.#', '#.#...#.#.#.#.#...#', '#.#.###.#.#.#.###A#', '#.#.#...#...#.#.#.#', '###.#.#####.#.#.#.#', '#...#.....#.#.#...#', '#.###.#####.#.###.#', '#...#.#...#.#..a#.#', '#.#.###B#.#.###.#.#', '#.#...#.#...#.#.#.#', '#.###.#.#####.###.#', '#...#...#........M#', '###################'],
+          pistas: ['Una de las llaves está detrás de la puerta de la otra. Averigua cuál puedes alcanzar ahora.', 'Ve primero a por la llave 2, arriba a la derecha.'],
+          explica: 'La llave 2 abre el paso hacia la 1, y la 1 abre el pasillo del faro. El orden lo decide el mapa.'
+        },
+        {
+          tipo: 'hanoi', titulo: 'Engranajes apilados', discos: 5,
+          texto: 'Cinco piezas, tres postes. Lleva la torre al de la derecha sin poner nunca una grande sobre una pequeña.',
+          pistas: ['Con un número impar de piezas, el primer movimiento es al poste de la derecha.', 'Mueve la más pequeña en uno de cada dos turnos, siempre dando la vuelta en el mismo sentido.'],
+          explica: 'Cada pieza de más duplica el trabajo y suma uno: con 4 eran 15 movimientos y con 5 son 31.'
+        }
+      ]
+    },
+    {
+      id: 'fosa-abisal', nombre: 'Fosa Abisal', isla: 'tentaculo', arena: '#b9b3cf', monte: '#5b4b8a',
+      frase: 'Aquí abajo casi no llega la luz.',
+      pruebas: [
+        {
+          tipo: 'laberinto', titulo: 'Laberinto en la niebla', niebla: true,
+          texto: 'Solo ves lo que tienes cerca. Encuentra el faro.',
+          plano: ['#################', '#S......#.....#.#', '###.###.#.#.#.#.#', '#...#.#.#...#...#', '#####.#.###.###.#', '#.......#...#...#', '#.#######.###.###', '#...#.....#.#...#', '###.#.#####.###.#', '#...#.#.....#...#', '#.#.#.#.#.###.###', '#...#.#.#.....#.#', '#.###.#.#######.#', '#.#...#.#.......#', '#.#.###.###.#.#.#', '#...#.........#M#', '#################'],
+          pistas: ['La niebla que despejas ya no vuelve: explora sin miedo.', 'El faro está en la esquina de abajo a la derecha.'],
+          explica: 'Seguir siempre la misma pared ayuda a no dar vueltas, aunque no siempre lleva por el camino más corto.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'Lo que rompe una palabra', modo: 'txt', valor: ['SILENCIO', 'EL SILENCIO'],
+          texto: 'En el fondo del mar reino yo. Si alguien dice mi nombre, desaparezco. ¿Quién soy?',
+          pistas: ['Para que yo exista, nadie puede hablar.'],
+          explica: 'El silencio: al nombrarlo ya se ha roto.'
+        },
+        {
+          tipo: 'escollos', titulo: 'Campo de escollos', escollos: 14,
+          texto: 'Más mar y menos números. Marca los catorce escollos.',
+          tablero: ['1...02..', '...22..2', '1....3..', '..3...2.', '3.......', '3.2..00.', '.3....0.', '..2..0..'],
+          pistas: ['Empieza por los ceros: alrededor de ellos se despeja mucha agua.', 'El 3 de la quinta fila y el de la sexta comparten dos vecinas: compáralos.'],
+          explica: 'Cuando un número suelto no basta, se comparan dos vecinos: lo que uno exige limita al otro.'
+        },
+        {
+          tipo: 'opcion', titulo: 'Los cuatro pulpos',
+          texto: 'Los pulpos de esta fosa tienen seis, siete u ocho brazos. Los de siete siempre mienten; los de seis y los de ocho siempre dicen la verdad. Se juntan cuatro y hablan del total de brazos que suman entre todos. ¿Quién dice la verdad?',
+          carteles: [['Pulpo azul', 'Entre todos sumamos 28.'], ['Pulpo verde', 'Entre todos sumamos 27.'], ['Pulpo amarillo', 'Entre todos sumamos 26.'], ['Pulpo rojo', 'Entre todos sumamos 25.']],
+          opciones: ['El azul', 'El verde', 'El amarillo', 'El rojo', 'Ninguno'], correcta: 1, fijo: true,
+          pistas: ['Los cuatro dicen cosas distintas: como mucho uno acierta.', 'Si mintieran todos, tendrían siete brazos cada uno. ¿Cuánto sumarían?'],
+          explica: 'Si mintieran los cuatro sumarían 28 y el azul habría dicho la verdad: imposible. Miente todo el grupo menos uno: 7 + 7 + 7 y 6 u 8, que da 27 o 29. Acierta el verde, que tiene seis brazos.'
+        },
+        {
+          tipo: 'puentes', titulo: 'Quince islotes',
+          texto: 'Mismas normas que en el Istmo, con quince islotes. Todos deben quedar comunicados.',
+          islas: [[4, 2, 5], [6, 2, 3], [2, 2, 5], [0, 2, 6], [2, 4, 6], [4, 4, 5], [6, 6, 3], [2, 6, 5], [4, 0, 6], [2, 0, 4], [0, 0, 4], [0, 4, 5], [0, 6, 4], [4, 6, 6], [6, 0, 3]],
+          pistas: ['Un 4 en una esquina lleva dobles hacia sus dos vecinos. Hay dos así.', 'Un 6 con tres vecinos lleva dobles hacia los tres.'],
+          explica: 'Esquinas y bordes dan los primeros puentes seguros, y cada puente colocado resta opciones a los demás.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'La voz del fondo', modo: 'txt', valor: ['FAROL'],
+          texto: 'En este mensaje, NCU significa MAR. Usa el abecedario sin la Ñ. ¿Qué palabra se esconde aquí?', serie: ['G', 'C', 'U', 'S', 'Q'],
+          pistas: ['Esta vez no todas las letras avanzan lo mismo.', 'De M a N hay un paso; de A a C, dos; de R a U, tres.'],
+          explica: 'La primera letra avanza un puesto, la segunda dos, la tercera tres… Al deshacerlo, GCUSQ es FAROL.'
+        }
+      ]
+    },
+    {
+      id: 'fin-del-mundo', nombre: 'Fin del Mundo', isla: 'luna', arena: '#d6d2ea', monte: '#39508f',
+      frase: 'Más allá no hay cartas de navegación.',
+      final: '¡El faro del Fin del Mundo está encendido!',
+      pruebas: [
+        {
+          tipo: 'espejos', titulo: 'Cinco reflejos', entrada: 1, espejos: 5,
+          texto: 'Cinco barcos y cinco espejos. La luz tiene que pasar por todos los barcos.',
+          tablero: ['..##..', '..B...', '......', '.B....', '#.B.B.', '##B...'], sol: '11\\ 13/ 14\\ 25\\ 29/',
+          pistas: ['El primer espejo va en la fila del faro, en la última casilla, y manda la luz hacia abajo.', 'La luz puede cruzarse con su propio camino.', 'Hay dos espejos juntos en la tercera fila.'],
+          explica: 'La luz baja por la derecha, vuelve por la quinta fila, sube y cae otra vez por la tercera columna hasta el último barco.'
+        },
+        {
+          tipo: 'tabla', titulo: 'Los cuatro últimos fareros', columnas: 4,
+          texto: 'Descubre el color, el farero, el animal y el aviso de cada faro, de izquierda a derecha. Ninguna pista te da un dato directo.',
+          filas: [
+            { nombre: 'Color', valores: ['Azul', 'Blanco', 'Rojo', 'Verde'], solucion: ['Rojo', 'Verde', 'Azul', 'Blanco'] },
+            { nombre: 'Farero', valores: ['Abel', 'Berta', 'Ciro', 'Dora'], solucion: ['Dora', 'Abel', 'Ciro', 'Berta'] },
+            { nombre: 'Animal', valores: ['Búho', 'Foca', 'Gaviota', 'Zorro'], solucion: ['Gaviota', 'Zorro', 'Búho', 'Foca'] },
+            { nombre: 'Aviso', valores: ['Bengala', 'Bocina', 'Espejo', 'Sirena'], solucion: ['Espejo', 'Bengala', 'Bocina', 'Sirena'] }
+          ],
+          claves: ['El faro rojo está justo a la izquierda del verde.', 'El faro de la bocina está justo a la izquierda del de Berta.', 'El faro de la bengala y el del espejo son vecinos.', 'El zorro vive en un faro vecino del rojo.', 'Entre el faro de Abel y el de la sirena hay exactamente un faro.', 'Entre el faro del búho y el del espejo hay exactamente un faro.', 'El faro de la bocina está justo a la izquierda del de la foca.', 'Dora no tiene el búho.', 'Abel vive justo a la izquierda del faro azul.'],
+          pistas: ['Berta y la foca están en el mismo faro: el que sigue al de la bocina.', 'La bocina está en el tercer faro.', 'La sirena está en el cuarto, así que Abel vive en el segundo.'],
+          explica: 'La bocina va justo antes de Berta y su foca. Al probar su sitio, solo el tercero deja encajar a la sirena, a Abel y a la pareja de bengala y espejo.'
+        },
+        {
+          tipo: 'laberinto', titulo: 'La gran corriente', corriente: true, minimo: 15,
+          texto: 'Aquí la corriente manda: el barco no se detiene hasta chocar con algo. Consigue que se pare justo en el faro; si pasa de largo, no vale.',
+          plano: ['###########', '#..#...#..#', '##.##.....#', '#..#...S..#', '#...#.#.#.#', '#.#..##...#', '#....#.#..#', '#........##', '#M..#.....#', '#..#...#..#', '###########'],
+          pistas: ['Piensa hacia atrás: ¿desde qué casillas se llega al faro y te paras en él?', 'Los primeros movimientos son derecha, abajo, izquierda, abajo y derecha.', 'Los cinco últimos son derecha, abajo, derecha, abajo e izquierda.'],
+          explica: 'Cada parada es un cruce y cada deslizamiento, un camino. Al dibujarlo así, vuelve a ser un laberinto normal.'
+        },
+        {
+          tipo: 'encaja', titulo: 'El mosaico del firmamento', gira: true,
+          texto: 'Siete piezas y un hueco prohibido. Esta vez puedes, y debes, girarlas.',
+          dibujo: ['aaaabb', 'cccabd', 'eecadd', 'eecfdd', 'eeff#d', 'gggfff'],
+          pistas: ['Empieza por las casillas que rodean el hueco oscuro.', 'La pieza rectangular de seis casillas va de pie, pegada al borde izquierdo.', 'La pieza recta de tres va tumbada en la esquina de abajo a la izquierda.'],
+          explica: 'Con giros hay muchas más posibilidades, así que conviene colocar antes las piezas grandes y dejar para el final las pequeñas.'
+        },
+        {
+          tipo: 'sudoku', titulo: 'Sudoku de nueve', n: 9, alto: 3, ancho: 3,
+          texto: 'El clásico completo: del 1 al 9 sin repetir en ninguna fila, columna ni bloque.',
+          inicio: '078000000090720100400300097900200805002106400503009002120005006009072080000000920', solucion: '278591643396724158415368297941237865782156439563849712124985376639472581857613924',
+          pistas: ['Coge un número que ya salga mucho y busca en qué bloques falta.', 'Se puede resolver entero sin probar al azar: siempre hay una casilla segura.'],
+          explica: 'Todo sudoku bien hecho tiene una sola solución, y a este se llega con lógica, sin adivinar.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'La última suma', modo: 'num', valor: ['10760'],
+          texto: 'Cada letra es una cifra distinta y ninguna palabra empieza por cero. ¿Qué número es OESTE?', suma: ['LUNA', 'OLAS', 'OESTE'],
+          pistas: ['La suma tiene una cifra más: la O solo puede valer 1.', 'La E vale 0.', 'La L vale 8 y la S vale 7.'],
+          explica: 'LUNA es 8923 y OLAS es 1837. 8923 + 1837 = 10760, que es OESTE. Allí se pone el sol, y allí has encendido la última luz.'
         }
       ]
     }

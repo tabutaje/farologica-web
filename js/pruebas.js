@@ -32,6 +32,8 @@ function baraja(lista) {
   return l;
 }
 const boton = (texto, onclick, clase = '') => crea('button', { type: 'button', className: 'btn ' + clase, onclick }, texto);
+/* Dentro de un SVG, touch-action no funciona en cada pieza: así el dedo arrastra la pieza y no la página */
+const sinDesplazar = g => g.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
 const listaClaves = claves => crea('ol', { className: 'claves' }, ...claves.map(c => crea('li', {}, c)));
 
 /* ---------- Elegir una opción ---------- */
@@ -58,15 +60,16 @@ PRUEBAS.opcion.sinReinicio = true;
 /* ---------- Escribir la respuesta ---------- */
 PRUEBAS.respuesta = (caja, d, api) => {
   const limpia = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s.]/g, '').toUpperCase();
+  if (d.grafico) caja.append(crea('div', { className: 'grafico', html: d.grafico }));
   if (d.serie) caja.append(crea('div', { className: 'serie' }, ...d.serie.map(x => crea('span', { className: x === '?' ? 'incog' : '' }, x))));
   if (d.intentos) caja.append(crea('ul', { className: 'intentos' }, ...d.intentos.map(([n, x]) =>
     crea('li', {}, crea('span', { className: 'cifras' }, ...[...n].map(c => crea('i', {}, c))), crea('span', {}, x)))));
   if (d.suma) {
     const ancho = Math.max(...d.suma.map(s => s.length));
-    caja.append(crea('div', { className: 'suma', role: 'img', 'aria-label': `${d.suma[0]} más ${d.suma[1]} igual a ${d.suma[2]}` },
+    caja.append(crea('div', { className: 'suma', style: `--l:${ancho}`, role: 'img', 'aria-label': `${d.suma[0]} más ${d.suma[1]} igual a ${d.suma[2]}` },
       ...d.suma.map((p, i) => crea('div', {}, crea('b', {}, i === 1 ? '+' : ''), ...[...p.padStart(ancho)].map(c => crea('span', { className: c === ' ' ? 'vacia' : '' }, c))))));
   }
-  const campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', inputMode: d.modo === 'num' ? 'numeric' : 'text', maxLength: 14, 'aria-label': 'Tu respuesta', placeholder: d.modo === 'num' ? 'Número' : 'Palabra' });
+  const campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', inputMode: d.modo === 'num' ? 'numeric' : 'text', maxLength: 14, 'aria-label': 'Tu respuesta', placeholder: d.ejemplo || (d.modo === 'num' ? 'Número' : 'Palabra') });
   const form = crea('form', { className: 'responder' }, campo, d.unidad ? crea('span', { className: 'unidad' }, d.unidad) : null, crea('button', { className: 'btn coral' }, 'Comprobar'));
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -308,7 +311,7 @@ PRUEBAS.atasco = (caja, d, api) => {
     b.g = creaSVG('g', { class: 'barquito', tabindex: 0, role: 'button', 'aria-label': (propio ? 'Tu barco rojo' : 'Barco ' + b.id) + (b.h ? ', horizontal' : ', vertical') + '. Muévelo con las flechas' },
       `<g transform="${b.h ? 'translate(4 4)' : `translate(4 ${L + 4}) rotate(-90)`}">${forma} fill="#04303a" opacity=".35" transform="translate(${b.h ? '0 4' : '-4 0'})"/>${forma} fill="${c}"/><rect x="9" y="9" width="${L - 34}" height="24" rx="7" fill="#fff" opacity=".34"/><circle cx="${L - 14}" cy="21" r="4" fill="${propio ? '#ffe66b' : '#0a2e38'}"/></g>`);
     b.g.dataset.id = b.id;
-    let ini = null;
+    let ini = null; sinDesplazar(b.g);
     b.g.addEventListener('pointerdown', e => { if (fin) return; b.g.setPointerCapture(e.pointerId); ini = { p: b.h ? e.clientX : e.clientY, m: margen(b), x: 0, esc: svg.getScreenCTM().a }; });
     b.g.addEventListener('pointermove', e => { if (!ini) return; ini.x = Math.max(ini.m[0] * S, Math.min(ini.m[1] * S, ((b.h ? e.clientX : e.clientY) - ini.p) / ini.esc)); sitio(b, ini.x); });
     const suelta = () => { if (!ini) return; const k = Math.round(ini.x / S); ini = null; mueve(b, k); };

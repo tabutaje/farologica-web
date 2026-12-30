@@ -29,12 +29,18 @@ const DIBUJOS = (() => {
     volcan: k => `<g transform="translate(-34 2)"><path d="M-32 0L-9 -46H9L32 0Z" fill="${k('#5e3438', '#3f7d85')}"/><path d="M-9 -46H9L13 -38Q8 -26 4 -34Q0 -14 -4 -32Q-9 -28 -13 -38Z" fill="${k('#ff7a2e', '#5d9ca2')}"/><path d="M4 -46H9L32 0H12Z" fill="#04303a" opacity=".22"/></g>`,
     columnas: k => [[-54, 2, 30], [-36, 5, 44], [38, 4, 24]].map(([x, y, h]) => `<g transform="translate(${x} ${y})"><rect x="-6" y="${-h}" width="12" height="${h}" fill="${k('#f4f1e2', '#7fb3b8')}"/><path d="M1 ${-h}H6V0H1Z" fill="#04303a" opacity=".16"/><rect x="-9" y="${-h - 5}" width="18" height="6" fill="${k('#d8d3bc', '#5d9ca2')}"/><rect x="-9" y="-3" width="18" height="6" fill="${k('#d8d3bc', '#5d9ca2')}"/></g>`).join(''),
     hielo: k => `<g transform="translate(-42 4)"><path d="M-24 0L-14 -32L-4 -20L6 -50L22 0Z" fill="${k('#fff', '#8fbcc0')}"/><path d="M6 -50L22 0H4Z" fill="${k('#9fd0e8', '#5d9ca2')}"/><path d="M-14 -32L-4 -20L-8 0H-16Z" fill="${k('#cdeaf6', '#6fa8ae')}"/></g>`,
+    puente: k => `<g transform="translate(-40 6)"><path d="M-40 -2Q-14 -34 14 -2" stroke="${k('#8a5636', '#3f7d85')}" stroke-width="7" fill="none"/><path d="M-40 -22Q-14 -54 14 -22M-40 0V-24M-26 -14V-34M-13 -18V-38M0 -14V-34M14 0V-24" stroke="${k('#643b24', '#2c6b73')}" stroke-width="3.5" fill="none"/></g>`,
+    espejo: k => [[-46, 4, 1], [42, 6, .7]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 2H12M0 0V-10" stroke="${k('#8a5636', '#2c6b73')}" stroke-width="5"/><ellipse cy="-30" rx="16" ry="22" fill="${k('#ffc93c', '#3f7d85')}"/><ellipse cy="-30" rx="11.5" ry="17" fill="${k('#e4fbff', '#8fbcc0')}"/><path d="M-6 -24L4 -40M0 -20L7 -32" stroke="${k('#8fd6e8', '#5d9ca2')}" stroke-width="3"/></g>`).join(''),
+    reloj: k => `<g transform="translate(-42 4)"><path d="M-13 0L-10 -44H10L13 0Z" fill="${k('#b5763f', '#3f7d85')}"/><path d="M-15 -44L0 -64L15 -44Z" fill="${k('#2f6f8f', '#2c6b73')}"/><circle cy="-32" r="9.5" fill="${k('#fffaf0', '#8fbcc0')}"/><path d="M0 -32V-39M0 -32L5 -29" stroke="${k('#12343f', '#2c6b73')}" stroke-width="2.2"/><path d="M-4 0V-13Q0 -18 4 -13V0Z" fill="${k('#643b24', '#2c6b73')}"/></g>`,
+    tentaculo: k => [[-54, 6, 1], [48, 8, -.8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})"><path d="M-10 2Q-14 -30 4 -42Q22 -50 22 -34Q20 -26 12 -31Q16 -38 8 -34Q0 -24 9 2Z" fill="${k('#9a5bc0', '#4d949b')}"/><g fill="${k('#f7c3e0', '#8fbcc0')}"><circle cx="-5" cy="-8" r="2.6"/><circle cx="-5" cy="-19" r="2.3"/><circle cx="0" cy="-29" r="2"/></g></g>`).join(''),
+    luna: k => `<g transform="translate(-46 -34)"><path d="M6 -22A20 20 0 1 0 18 10A17 17 0 0 1 6 -22Z" fill="${k('#ffe9a8', '#5d9ca2')}"/></g>${[[50, -58, 7], [34, -84, 5], [-22, -88, 5], [62, -26, 4]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) scale(${r / 10})" d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" fill="${k('#fff6d0', '#5d9ca2')}"/>`).join('')}`,
     corona: k => [-54, 52].map(x => `<g transform="translate(${x} 0)"><path d="M0 0V-46" stroke="${k('#7a4a32', '#2c6b73')}" stroke-width="3"/><path d="M1 -46Q14 -52 26 -44V-26Q14 -34 1 -28Z" fill="${k('#f0402c', '#4d949b')}" ${x > 0 ? '' : 'transform="scale(-1 1)"'}/></g>`).join('')
   };
 
+  const GRANDES = ['corona', 'luna'];
   function isla(nivel, estado) {
     const c = estado === 'cerrado', k = (a, b) => (c ? b : a);
-    const grande = nivel.isla === 'corona' ? 1.3 : 1;
+    const grande = GRANDES.includes(nivel.isla) ? 1.3 : 1;
     return `<ellipse cx="0" cy="17" rx="92" ry="27" fill="#04303a" opacity=".16"/><ellipse cx="0" cy="12" rx="90" ry="25" fill="${k('#d6fbf2', '#4b9ba3')}" opacity="${c ? .5 : .75}"/>
       <path d="M-76 10Q-70 -10 -30 -13Q10 -20 44 -10Q78 -6 76 11Q60 28 0 29Q-62 28 -76 10Z" fill="${k(nivel.arena, '#5fa5ab')}"/>
       <path d="M-76 10Q-62 28 0 29Q60 28 76 11Q50 19 0 19Q-54 19 -76 10Z" fill="#04303a" opacity=".16"/>
@@ -51,7 +57,7 @@ const DIBUJOS = (() => {
   function mapa(ancho, niveles, resultados, abiertoHasta) {
     const W = ancho, esc = W > 700 ? 1.2 : 1, paso = 215 * esc, n = niveles.length;
     const H = 250 * esc + n * paso, amp = Math.min(W / 2 - 100 * esc, 270);
-    const zig = [-.75, .95, -.45, .9, -1, .55, -.9, 1, -.6, 0];
+    const zig = [-.75, .95, -.45, .9, -1, .55, -.9, 1, -.6, 0, .85, -.95, .6, -.85, 0];
     const p = niveles.map((_, i) => {
       const x = W / 2 + amp * (zig[i] ?? Math.sin(i * 1.9)), y = H - 105 * esc - i * paso, d = x > W / 2 ? -1 : 1;
       return { x, y, px: x + d * 96 * esc, py: y + 34 * esc };
@@ -101,7 +107,7 @@ const DIBUJOS = (() => {
     <path d="M0 806Q150 776 300 806T600 806T900 806T1200 806V900H0Z" fill="#084c5a"/>
   </svg>`;
 
-  const miniIsla = (v, estado) => `<svg viewBox="${v.isla === 'corona' ? '-120 -156 240 198' : '-100 -125 200 165'}" aria-hidden="true">${isla(v, estado)}</svg>`;
+  const miniIsla = (v, estado) => `<svg viewBox="${GRANDES.includes(v.isla) ? '-120 -156 240 198' : '-100 -125 200 165'}" aria-hidden="true">${isla(v, estado)}</svg>`;
   const estrellas = n => `<svg viewBox="0 0 132 44" role="img" aria-label="${n} de 3 estrellas">${[0, 1, 2].map(k => estrella(24 + k * 42, 23, 19, k < n)).join('')}</svg>`;
   return { mapa, portada, miniIsla, estrellas };
 })();

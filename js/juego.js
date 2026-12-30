@@ -254,10 +254,11 @@
     p.curso = null; guarda(); SONIDO.suena('nivel');
     const ultimo = i === NIVELES.length - 1, primera = !r;
     const alMapa = () => entraMapa(primera && !ultimo ? i : undefined);
-    abre(ultimo ? '¡El Gran Faro está encendido!' : '¡Faro encendido!', [
+    abre(n.final || '¡Faro encendido!', [
       crea('div', { className: 'retrato', html: DIBUJOS.miniIsla(n, 'hecho') }),
       crea('div', { className: 'premio grande-p', html: DIBUJOS.estrellas(e) }),
       crea('p', { className: 'centro' }, `Tiempo ${tiempo(c.seg)} · Fallos ${c.fallos} · Pistas ${c.pistas}` + (c.saltos ? ` · Saltadas ${c.saltos}` : '')),
+      n.alAcabar && primera ? crea('p', { className: 'centro' }, n.alAcabar) : null,
       ultimo ? crea('p', { className: 'centro' }, `Has completado la travesía con ${total(p)} de ${NIVELES.length * 3} estrellas.`) : null,
       boton('Volver al mapa', cierraY(alMapa), 'coral ancho')
     ], { cierre: false, cerrar: alMapa });
