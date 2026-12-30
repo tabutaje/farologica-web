@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Farológica</title>
+<meta name="claude:search" content="Farológica es un juego de lógica en español con acertijos, puzles y pruebas de ingenio. Se avanza por un mapa de diez islas, cada una un nivel más difícil, y al superarlas se enciende su faro. Incluye sudokus, atascos de barcos, balanzas, jarras, torres de Hanói, nonogramas y deducción. Mar turquesa y faros rojos y blancos. Parecido a un mapa de niveles de Candy Crush, con enigmas de estilo Profesor Layton.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#084c5a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231f9c9c'/%3E%3Cpath d='M14 36L16 17H24L26 36Z' fill='%23fff'/%3E%3Cpath d='M15.4 22H24.6L25 28H15Z' fill='%23f0402c'/%3E%3Crect x='15' y='10' width='10' height='7' fill='%23ffe66b'/%3E%3Cpath d='M13 10Q20 1 27 10Z' fill='%23f0402c'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Farológica">
+<meta name="description" content="Juego de lógica: diez islas a oscuras y un enigma en cada luz.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="haz-i" x1="1" x2="0"><stop offset="0" stop-color="#fff6c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></linearGradient><linearGradient id="haz-d"><stop offset="0" stop-color="#fff6c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></linearGradient></defs></svg>
+
+<main id="portada" class="pantalla">
+  <div id="escena"></div>
+  <div class="titulo">
+    <h1>Farológica</h1>
+    <p>Diez islas a oscuras. Un enigma en cada luz.</p>
+  </div>
+  <div id="carga"><div class="barra"><i></i></div><span>Preparando la travesía…</span></div>
+  <nav id="menu" hidden></nav>
+</main>
+
+<section id="mapa" class="pantalla" hidden>
+  <header class="cabecera">
+    <button type="button" class="redondo" id="mapa-menu" aria-label="Volver al menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+    <div><b id="mapa-nombre"></b><span id="mapa-dato"></span></div>
+    <button type="button" class="redondo" id="mapa-opciones" aria-label="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20"/><circle cx="9" cy="7" r="2.4"/><circle cx="16" cy="12" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></button>
+  </header>
+  <div id="mapa-mar"></div>
+</section>
+
+<section id="nivel" class="pantalla" hidden>
+  <header class="cabecera">
+    <button type="button" class="redondo" id="nivel-salir" aria-label="Volver al mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+    <div><b id="nivel-nombre"></b><span id="nivel-pasos" role="img"></span></div>
+    <span id="reloj" class="reloj" role="timer"></span>
+  </header>
+  <article id="prueba">
+    <h2 id="prueba-titulo" tabindex="-1"></h2>
+    <p id="prueba-texto"></p>
+    <div id="tablero"></div>
+    <div id="aviso" role="status"></div>
+    <ul id="pistas"></ul>
+    <div id="hecho" hidden></div>
+    <footer id="ayudas">
+      <button type="button" class="btn" id="b-pista"></button>
+      <button type="button" class="btn" id="b-reinicia">Reiniciar</button>
+      <button type="button" class="btn" id="b-salta">Saltar</button>
+    </footer>
+  </article>
+</section>
+
+<dialog id="dialogo" aria-labelledby="dialogo-titulo"></dialog>
+
+<script src="js/figuras.js"></script>
+<script src="js/niveles.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/pruebas.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
