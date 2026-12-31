@@ -88,11 +88,11 @@ PRUEBAS.escollos = (caja, d, api) => {
     bs.forEach((b, i) => {
       if (T[i] !== '.') { b.classList.toggle('ok', rocas(i) === +T[i]); b.classList.toggle('pasa', rocas(i) > +T[i]); return; }
       b.innerHTML = v[i] === 1 ? ROCA : v[i] === 2 ? '<i></i>' : ''; b.classList.toggle('limpia', v[i] === 2);
-      b.setAttribute('aria-label', `Fila ${Math.floor(i / n) + 1}, columna ${i % n + 1}: ${['sin decidir', 'escollo', 'agua libre'][v[i]]}`);
+      b.setAttribute('aria-label', `Fila ${Math.floor(i / n) + 1}, columna ${i % n + 1}: ${['sin decidir', 'roca', 'agua libre'][v[i]]}`);
     });
-    estado.textContent = `Escollos marcados: ${v.filter(x => x === 1).length} de ${d.escollos}`;
+    estado.textContent = `Rocas marcadas: ${v.filter(x => x === 1).length} de ${d.escollos}`;
   };
-  pinta(); caja.append(crea('div', { className: 'rejilla escollos', style: `--n:${n}` }, ...bs), estado, crea('p', { className: 'nota' }, 'Un toque: escollo. Dos: agua libre. Tres: lo borra.'));
+  pinta(); caja.append(crea('div', { className: 'rejilla escollos', style: `--n:${n}` }, ...bs), estado, crea('p', { className: 'nota' }, 'Un toque: roca. Dos: agua libre. Tres: lo borra.'));
 };
 
 /* ---------- Espejos ----------

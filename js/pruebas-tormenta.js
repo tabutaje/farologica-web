@@ -270,9 +270,9 @@ PRUEBAS.parcelas = (caja, d, api) => {
   function pinta(i) {
     const c = (r, k) => `<rect x="${r.x * 50 + 3}" y="${r.y * 50 + 3}" width="${r.w * 50 - 6}" height="${r.h * 50 - 6}" rx="9" class="lote ${k}"/>`, r = a >= 0 && lote(a, i);
     svg.querySelector('.lotes').innerHTML = R.map(o => c(o, bien(o) ? 'vale' : 'no')).join('') + (r ? c(r, 'ahora-p') : '') + (esq >= 0 ? c(lote(esq, esq), 'ahora-p') : '');
-    estado.textContent = r && r.w * r.h > 1 ? `${r.w} × ${r.h} = ${r.w * r.h} casillas` : `Parcelas correctas: ${R.filter(bien).length} de ${T.filter(Boolean).length}`;
+    estado.textContent = r && r.w * r.h > 1 ? `${r.w} × ${r.h} = ${r.w * r.h} casillas` : `Trozos correctos: ${R.filter(bien).length} de ${T.filter(Boolean).length}`;
   }
-  pinta(); caja.append(svg, estado, nota('Arrastra de una esquina a la contraria, o toca las dos. Toca una parcela para borrarla.'));
+  pinta(); caja.append(svg, estado, nota('Arrastra de una esquina a la contraria, o toca las dos. Toca un trozo para borrarlo.'));
 };
 
 /* ---------- Camino de números ----------
