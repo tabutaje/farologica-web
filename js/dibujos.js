@@ -34,10 +34,15 @@ const DIBUJOS = (() => {
     reloj: k => `<g transform="translate(-42 4)"><path d="M-13 0L-10 -44H10L13 0Z" fill="${k('#b5763f', '#3f7d85')}"/><path d="M-15 -44L0 -64L15 -44Z" fill="${k('#2f6f8f', '#2c6b73')}"/><circle cy="-32" r="9.5" fill="${k('#fffaf0', '#8fbcc0')}"/><path d="M0 -32V-39M0 -32L5 -29" stroke="${k('#12343f', '#2c6b73')}" stroke-width="2.2"/><path d="M-4 0V-13Q0 -18 4 -13V0Z" fill="${k('#643b24', '#2c6b73')}"/></g>`,
     tentaculo: k => [[-54, 6, 1], [48, 8, -.8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})"><path d="M-10 2Q-14 -30 4 -42Q22 -50 22 -34Q20 -26 12 -31Q16 -38 8 -34Q0 -24 9 2Z" fill="${k('#9a5bc0', '#4d949b')}"/><g fill="${k('#f7c3e0', '#8fbcc0')}"><circle cx="-5" cy="-8" r="2.6"/><circle cx="-5" cy="-19" r="2.3"/><circle cx="0" cy="-29" r="2"/></g></g>`).join(''),
     luna: k => `<g transform="translate(-46 -34)"><path d="M6 -22A20 20 0 1 0 18 10A17 17 0 0 1 6 -22Z" fill="${k('#ffe9a8', '#5d9ca2')}"/></g>${[[50, -58, 7], [34, -84, 5], [-22, -88, 5], [62, -26, 4]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) scale(${r / 10})" d="M0 -12L3 -3L12 0L3 3L0 12L-3 3L-12 0L-3 -3Z" fill="${k('#fff6d0', '#5d9ca2')}"/>`).join('')}`,
+    toldo: k => `<g transform="translate(-44 4)"><path d="M-24 0V-34M20 0V-34" stroke="${k('#7a4a32', '#2c6b73')}" stroke-width="3.5"/><path d="M-26 -14H22V0H-26Z" fill="${k('#a56a47', '#3f7d85')}"/><g stroke="${k('#7a4a32', '#2c6b73')}"><circle cx="-16" cy="-18" r="5" fill="${k('#f0402c', '#5d9ca2')}"/><circle cx="-4" cy="-18" r="5" fill="${k('#ffc93c', '#7fb3b8')}"/><circle cx="8" cy="-18" r="5" fill="${k('#59b46b', '#5d9ca2')}"/></g><path d="M-24 -48H20L26 -32H-30Z" fill="${k('#fffaf0', '#8fbcc0')}"/><path d="M-24 -48H-13L-16 -32H-30ZM-2 -48H9L12 -32H-2Z" fill="${k('#2f6fde', '#4d949b')}"/></g>`,
+    grua: k => `<g transform="translate(-46 4)"><path d="M-6 0L-2 -58H4L8 0" fill="none" stroke="${k('#d98a00', '#3f7d85')}" stroke-width="4"/><path d="M-5 -14H7L-3 -30H5L-1 -46" fill="none" stroke="${k('#d98a00', '#3f7d85')}" stroke-width="2.5"/><path d="M-32 -58H22" stroke="${k('#ffc93c', '#5d9ca2')}" stroke-width="6"/><path d="M-26 -56V-30" stroke="${k('#12343f', '#2c6b73')}" stroke-width="2"/><rect x="-34" y="-30" width="16" height="13" fill="${k('#8a5636', '#3f7d85')}"/><rect x="12" y="-60" width="12" height="12" fill="${k('#5e3438', '#2c6b73')}"/></g>`,
+    caballo: k => `<g transform="translate(-46 6)"><path d="M-15 0H17V-6H-15Z" fill="${k('#12343f', '#2c6b73')}"/><path d="M-11 -6H13Q14 -24 10 -34Q6 -46 -4 -47L-7 -53L-11 -44Q-18 -36 -19 -27L-14 -21L-4 -27Q-3 -19 -10 -14Z" fill="${k('#fffaf0', '#8fbcc0')}" stroke="${k('#12343f', '#2c6b73')}" stroke-width="2"/><circle cx="-7" cy="-37" r="2" fill="${k('#12343f', '#2c6b73')}"/></g><g transform="translate(46 4)"><path d="M-10 0H10L6 -8Q3 -14 4 -20H-4Q-3 -14 -6 -8Z" fill="${k('#12343f', '#3f7d85')}"/><circle cy="-24" r="7" fill="${k('#12343f', '#3f7d85')}"/></g>`,
+    cupula: k => `<g transform="translate(-44 4)"><path d="M-22 0V-20H22V0Z" fill="${k('#f4e6c0', '#7fb3b8')}"/><path d="M-20 -20A20 20 0 0 1 20 -20Z" fill="${k('#2bb39a', '#4d949b')}"/><path d="M0 -40V-50" stroke="${k('#d98a00', '#3f7d85')}" stroke-width="3"/><path d="M-15 0V-10Q-11 -16 -7 -10V0ZM-4 0V-10Q0 -16 4 -10V0ZM7 0V-10Q11 -16 15 -10V0Z" fill="${k('#0f5f68', '#2c6b73')}"/></g><g fill="none" stroke="${k('#e4fbff', '#6fa8ae')}" stroke-width="2"><circle cx="44" cy="-14" r="5"/><circle cx="54" cy="-30" r="3.5"/><circle cx="42" cy="-42" r="2.5"/></g>`,
+    rayo: k => [[-50, -62, 1], [54, -78, .8]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M2 8L-10 34H-1L-7 58L15 24H5L13 8Z" fill="${k('#ffd23f', '#5d9ca2')}"/><path d="M-28 12Q-36 -4 -20 -8Q-16 -24 2 -20Q16 -28 22 -10Q38 -6 30 12Z" fill="${k('#5b6190', '#3f7d85')}"/><path d="M-28 12Q-31 6 -30 0Q0 10 32 0Q33 6 30 12Z" fill="#04303a" opacity=".25"/></g>`).join(''),
     corona: k => [-54, 52].map(x => `<g transform="translate(${x} 0)"><path d="M0 0V-46" stroke="${k('#7a4a32', '#2c6b73')}" stroke-width="3"/><path d="M1 -46Q14 -52 26 -44V-26Q14 -34 1 -28Z" fill="${k('#f0402c', '#4d949b')}" ${x > 0 ? '' : 'transform="scale(-1 1)"'}/></g>`).join('')
   };
 
-  const GRANDES = ['corona', 'luna'];
+  const GRANDES = ['corona', 'luna', 'rayo'];
   function isla(nivel, estado) {
     const c = estado === 'cerrado', k = (a, b) => (c ? b : a);
     const grande = GRANDES.includes(nivel.isla) ? 1.3 : 1;
@@ -57,7 +62,7 @@ const DIBUJOS = (() => {
   function mapa(ancho, niveles, resultados, abiertoHasta) {
     const W = ancho, esc = W > 700 ? 1.2 : 1, paso = 215 * esc, n = niveles.length;
     const H = 250 * esc + n * paso, amp = Math.min(W / 2 - 100 * esc, 270);
-    const zig = [-.75, .95, -.45, .9, -1, .55, -.9, 1, -.6, 0, .85, -.95, .6, -.85, 0];
+    const zig = [-.75, .95, -.45, .9, -1, .55, -.9, 1, -.6, 0, .85, -.95, .6, -.85, 0, .9, -.8, 1, -.9, 0];
     const p = niveles.map((_, i) => {
       const x = W / 2 + amp * (zig[i] ?? Math.sin(i * 1.9)), y = H - 105 * esc - i * paso, d = x > W / 2 ? -1 : 1;
       return { x, y, px: x + d * 96 * esc, py: y + 34 * esc };

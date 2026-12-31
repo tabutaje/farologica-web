@@ -6,9 +6,10 @@
 
    isla:  dibujo del mapa. Vale: palmera, caracola, balsa, muelle,
           coral, pinos, volcan, columnas, hielo, corona,
-          puente, espejo, reloj, tentaculo, luna
+          puente, espejo, reloj, tentaculo, luna,
+          toldo, grua, caballo, cupula, rayo
    Cada prueba: { tipo, titulo, texto, pistas: [..], explica, ...datos }
-   Los tipos disponibles están en js/pruebas.js y js/pruebas-mar.js
+   Los tipos disponibles están en js/pruebas.js, js/pruebas-mar.js y js/pruebas-tormenta.js
    Opcionales del nivel: final (título al acabarlo) y alAcabar (frase)
    ============================================================ */
 const NIVELES = (() => {
@@ -596,7 +597,7 @@ const NIVELES = (() => {
     {
       id: 'fin-del-mundo', nombre: 'Fin del Mundo', isla: 'luna', arena: '#d6d2ea', monte: '#39508f',
       frase: 'Más allá no hay cartas de navegación.',
-      final: '¡El faro del Fin del Mundo está encendido!',
+      final: '¡El faro del Fin del Mundo está encendido!', alAcabar: 'Resulta que el mundo no acababa aquí: detrás de la niebla hay cinco islas más, con juegos nuevos.',
       pruebas: [
         {
           tipo: 'espejos', titulo: 'Cinco reflejos', entrada: 1, espejos: 5,
@@ -643,7 +644,224 @@ const NIVELES = (() => {
           tipo: 'respuesta', titulo: 'La última suma', modo: 'num', valor: ['10760'],
           texto: 'Es una suma en la que cada letra esconde una cifra. La misma letra vale siempre lo mismo, letras distintas valen distinto y ninguna palabra empieza por cero.\n\n¿Qué número es OESTE?', suma: ['LUNA', 'OLAS', 'OESTE'],
           pistas: ['La suma tiene una cifra más: la O solo puede valer 1.', 'La E vale 0.', 'La L vale 8 y la S vale 7.'],
-          explica: 'LUNA es 8923 y OLAS es 1837. 8923 + 1837 = 10760, que es OESTE. Allí se pone el sol, y allí has encendido la última luz.'
+          explica: 'LUNA es 8923 y OLAS es 1837. 8923 + 1837 = 10760, que es OESTE. Allí se pone el sol, y hacia allí sigue el viaje.'
+        }
+      ]
+    },
+    {
+      id: 'mercado-flotante', nombre: 'Mercado Flotante', isla: 'toldo', arena: '#f4d79a', monte: '#e59a4e',
+      frase: 'Tercera travesía: juegos que no has visto en ninguna otra isla.',
+      pruebas: [
+        {
+          tipo: 'vasos', titulo: 'Tintes revueltos',
+          texto: 'Los tintes del mercado se han mezclado. Ordénalos hasta que cada tubo lleno tenga un solo color.\n\n- Solo se puede echar el color de arriba, sobre otro igual o en un tubo vacío.\n- En cada tubo caben cuatro partes.',
+          tubos: ['edcb', 'ecba', 'aeda', 'cebd', 'cbda', '', ''],
+          pistas: ['Los tubos vacíos son lo más valioso: no los ocupes sin pensar qué ganas a cambio.', 'El color 1 está arriba en tres tubos: el segundo, el tercero y el quinto.', 'Un comienzo que funciona: del 1 al 6, del 1 al 7, del 4 al 1, del 6 al 4 y del 2 al 6.'],
+          explica: 'Cada vez que juntas dos partes del mismo color, el problema se hace más pequeño. Lo importante es recuperar pronto un tubo vacío.'
+        },
+        {
+          tipo: 'cerillas', titulo: 'La cuenta mal hecha', igualdad: '5+7=2', mueve: 1,
+          texto: 'Un tendero ha escrito esta cuenta con cerillas y está mal. Mueve una sola cerilla para que sea correcta.\n\nNo se puede quitar ninguna, y el signo igual no se toca.',
+          pistas: ['La cerilla que hay que mover no está en ninguna de las cifras.', 'El signo más puede convertirse en un menos.', 'La cerilla que le quitas al signo más va al 5.'],
+          explica: 'La cerilla vertical del signo más pasa al 5 y lo convierte en un 9: 9 − 7 = 2.'
+        },
+        {
+          tipo: 'solyluna', titulo: 'Soles y lunas', inicio: '........S...LL.....L.......SS.......',
+          texto: 'Pon un sol o una luna en cada casilla.\n\n- En cada fila y en cada columna hay tres soles y tres lunas.\n- Nunca hay tres iguales seguidos, ni en fila ni en columna.',
+          pistas: ['Si hay dos iguales juntos, a los dos lados va lo contrario.', 'Si entre dos iguales queda un hueco, ahí va lo contrario.', 'La primera fila es sol, sol, luna, sol, luna, luna.'],
+          explica: 'Con dos reglas basta: evitar tres iguales seguidos y contar cuántos faltan en cada línea.'
+        },
+        {
+          tipo: 'opcion', titulo: 'Las cuatro cartas', fijo: true,
+          texto: 'Un vendedor tiene cuatro cartas sobre la mesa. Todas llevan un dibujo por un lado y un número por el otro. Tú ves esto: un barco, un faro, un 4 y un 7.\n\nEl vendedor asegura: «Si una carta tiene un barco, por el otro lado tiene un número par».\n\n¿Qué cartas tienes que girar, sin girar ninguna de más, para saber si dice la verdad?',
+          opciones: ['Solo la del barco', 'La del barco y la del 4', 'La del barco y la del 7', 'La del 4 y la del 7', 'Las cuatro'], correcta: 2,
+          pistas: ['Pregúntate qué carta podría demostrar que el vendedor miente.', 'No ha dicho nada de lo que hay detrás de los faros, ni que detrás de un par tenga que haber un barco.'],
+          explica: 'Solo le desmentiría un barco con un número impar. Por eso hay que mirar detrás del barco y detrás del 7. Detrás del 4 puede haber cualquier cosa.'
+        },
+        {
+          tipo: 'cifras', titulo: 'El precio exacto', numeros: [3, 4, 7, 10, 25], meta: 332,
+          texto: 'Consigue el número de arriba sumando, restando, multiplicando o dividiendo los de abajo.\n\n- Cada número se usa una vez como mucho, y no hace falta usarlos todos.\n- El resultado de cada cuenta se puede usar en la siguiente.',
+          pistas: ['332 está cerca de 320, que es 32 × 10.', '25 + 7 son 32.', 'Lo que falta hasta 332 sale de multiplicar el 3 y el 4.'],
+          explica: '25 + 7 = 32, 32 × 10 = 320, 4 × 3 = 12 y 320 + 12 = 332.'
+        },
+        {
+          tipo: 'enlaces', titulo: 'Cabos sin cruzar', tablero: ['......', '.baed.', '...b..', 'a..c..', 'c.....', 'd..e..'],
+          texto: 'Une cada número con su pareja mediante una línea.\n\n- Las líneas no se cruzan ni comparten casilla.\n- Al terminar no puede quedar ninguna casilla libre.',
+          pistas: ['Empieza por los números pegados al borde: tienen menos salidas.', 'La línea del 1 pasa por la esquina de arriba a la izquierda.', 'La línea del 5 sale hacia arriba y baja por todo el borde derecho.'],
+          explica: 'Las esquinas mandan: por cada una tiene que pasar una línea que entra por un lado y sale por el otro.'
+        }
+      ]
+    },
+    {
+      id: 'viejo-astillero', nombre: 'Viejo Astillero', isla: 'grua', arena: '#d9c7a8', monte: '#8b8f6a',
+      frase: 'Mucho trasto y poco sitio para moverlo.',
+      pruebas: [
+        {
+          tipo: 'ranas', titulo: 'Ranas en el charco', cada: 4,
+          texto: 'Las ranas verdes tienen que acabar a la derecha y las naranjas a la izquierda.\n\n- Cada rana solo avanza hacia donde mira.\n- Puede pasar a la piedra de al lado si está libre, o saltar por encima de una rana del otro color.',
+          pistas: ['Nunca dejes juntas dos ranas del mismo color en medio: se bloquean.', 'Procura que los colores queden alternados: verde, naranja, verde, naranja…', 'Empieza con una verde. Después mueven dos veces las naranjas, tres las verdes, cuatro las naranjas, y así.'],
+          explica: 'Con cuatro ranas por lado siempre son 24 movimientos: 8 pasos cortos y 16 saltos, porque cada verde se cruza una vez con cada naranja.'
+        },
+        {
+          tipo: 'cajas', titulo: 'El almacén', plano: ['#######', '## #@ #', '#  $$ #', '#  #  #', '#x    #', '#  x###', '#######'],
+          texto: 'Empuja las dos cajas hasta las marcas.\n\nSolo puedes empujar, nunca tirar, y solo una caja a la vez. Una caja en un rincón ya no se puede sacar.',
+          pistas: ['Para empujar hacia la izquierda tienes que ponerte a la derecha de la caja.', 'Piensa hacia atrás: ¿desde dónde llega una caja a cada marca?', 'Primeros pasos: abajo, abajo, derecha, abajo, izquierda, izquierda.'],
+          explica: 'En estos almacenes casi siempre importa más dónde te colocas tú que dónde está la caja.'
+        },
+        {
+          tipo: 'parcelas', titulo: 'Reparto de cubierta', tablero: [[0, 8, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [8, 0, 0, 0, 0, 0], [0, 0, 0, 8, 6, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 6]],
+          texto: 'Divide todo el tablero en rectángulos.\n\nCada uno contiene un solo número, que dice cuántas casillas ocupa.',
+          pistas: ['Piensa qué formas puede tener cada número: un 8 puede ser 1 × 8 o 2 × 4.', 'Los dos seises van en vertical, uno al lado del otro, en el borde derecho.', 'El 8 de la primera fila ocupa la esquina de arriba a la izquierda: dos filas de cuatro.'],
+          explica: 'Los números grandes tienen pocas formas posibles, así que conviene colocarlos antes.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'Cien farolas apagadas', modo: 'num', valor: ['10'],
+          texto: 'En el muelle hay cien farolas en fila, numeradas del 1 al 100 y todas apagadas. Pasan cien fareros, uno detrás de otro, y cambian farolas: la encendida la apagan y la apagada la encienden.\n\n- El primero cambia todas.\n- El segundo cambia una de cada dos: la 2, la 4, la 6…\n- El tercero cambia una de cada tres: la 3, la 6, la 9…\n- Y así hasta el que hace cien, que solo cambia la 100.\n\n¿Cuántas farolas quedan encendidas al final?',
+          pistas: ['Prueba con diez farolas y diez fareros, y mira cuáles quedan encendidas.', 'La farola 12 la cambian los fareros 1, 2, 3, 4, 6 y 12: sus divisores. Queda encendida la que cambia un número impar de veces.', 'Quedan encendidas la 1, la 4, la 9, la 16…'],
+          explica: 'Los divisores van por parejas, salvo en los cuadrados: 1, 4, 9, 16, 25, 36, 49, 64, 81 y 100. Son diez farolas.'
+        },
+        {
+          tipo: 'flota', titulo: 'La flota escondida', filas: [2, 2, 2, 2, 2, 2, 1], columnas: [4, 0, 4, 0, 2, 2, 1], barcos: [4, 3, 2, 2, 1, 1], dados: '.......................B..B......................',
+          texto: 'Descubre dónde están los barcos de la lista.\n\n- Los números dicen cuántas casillas con barco hay en cada fila y columna.\n- Los barcos van rectos, en horizontal o en vertical.\n- Dos barcos nunca se tocan, ni siquiera en diagonal.',
+          pistas: ['Marca como agua las columnas con un 0.', 'El barco de cuatro solo cabe en una columna con un 4.', 'El barco de cuatro va en la tercera columna, de la tercera fila a la sexta.'],
+          explica: 'El agua da tanta información como los barcos: cada casilla descartada estrecha el sitio de los demás.'
+        },
+        {
+          tipo: 'sopa', titulo: 'Lo que sobra', valor: 'HORIZONTE', tablero: ['ALUJURBGH', 'COMAREAAR', 'OITIMONVV', 'RDELFINIE', 'SZCORALOL', 'ATNEMROTE', 'RBALLENAR', 'IONANCLAO', 'OTFAROLAE'],
+          palabras: ['ANCLA', 'BALLENA', 'BRUJULA', 'CORAL', 'CORSARIO', 'DELFIN', 'FAROLA', 'GAVIOTA', 'MAREA', 'TIMON', 'TORMENTA', 'VELERO'],
+          texto: 'Encuentra las doce palabras. Pueden ir en horizontal, en vertical o en diagonal, y también al revés.\n\nLas letras que sobren, leídas fila a fila, forman una palabra más. ¿Cuál es?',
+          pistas: ['«Brújula» está en la primera fila, escrita al revés.', '«Tormenta» también va al revés, en la sexta fila.', 'La palabra escondida es algo que ves a lo lejos en el mar y nunca alcanzas.'],
+          explica: 'Las nueve letras que sobran forman HORIZONTE.'
+        }
+      ]
+    },
+    {
+      id: 'isla-ajedrecista', nombre: 'Isla del Ajedrecista', isla: 'caballo', arena: '#efe3c8', monte: '#6d7f97',
+      frase: 'Piensa tres jugadas por delante.',
+      pruebas: [
+        {
+          tipo: 'numeros', titulo: 'Paso a paso hasta 36', tablero: [[0, 0, 36, 0, 4, 0], [0, 34, 0, 0, 1, 0], [0, 0, 0, 0, 0, 9], [0, 0, 0, 16, 0, 0], [0, 21, 20, 0, 0, 0], [0, 0, 0, 0, 0, 0]],
+          texto: 'Rellena el tablero con los números del 1 al 36, sin repetir ninguno.\n\nCada número tiene que estar en una casilla pegada a la del siguiente: arriba, abajo, a la izquierda o a la derecha. En diagonal no vale.',
+          pistas: ['Empieza por los tramos cortos: entre el 1 y el 4 solo faltan dos números.', 'El 2 está justo debajo de la esquina de arriba a la derecha, que es el 3.', 'La fila de abajo empieza por 23, 22, 19 y 18.'],
+          explica: 'Es un solo camino que recorre todo el tablero. Si un hueco se queda sin salida, algo anterior está mal.'
+        },
+        {
+          tipo: 'caballo', titulo: 'La vuelta del caballo', n: 5, salida: 12,
+          texto: 'Lleva el caballo por las 25 casillas sin pisar ninguna dos veces.\n\nSe mueve como en el ajedrez: dos casillas en línea recta y una de lado.',
+          pistas: ['Las esquinas solo tienen dos casillas desde las que se llega: no las dejes para cuando ya estén gastadas.', 'Salta siempre a la casilla que tenga menos salidas libres después.', 'Un comienzo que funciona: a la cuarta fila, quinta columna; de ahí, a la quinta fila, tercera columna; y de ahí, a la cuarta fila, primera columna.'],
+          explica: 'El truco de ir siempre a la casilla con menos salidas tiene casi doscientos años y suele funcionar a la primera.'
+        },
+        {
+          tipo: 'opcion', titulo: 'Tres gorros', fijo: true,
+          texto: 'En un baúl hay tres gorros rojos y dos azules. Tres marineros se ponen uno cada uno, a oscuras, y los dos que sobran se quedan en el baúl.\n\nSe colocan en fila. El último ve los gorros de los otros dos, el de en medio solo ve el del primero, y el primero no ve ninguno. Nadie ve el suyo.\n\nSe les pregunta por el color de su gorro, en voz alta:\n- El último dice: «No lo sé».\n- El de en medio lo oye y dice: «Yo tampoco».\n- El primero dice: «Entonces yo sí lo sé».\n\n¿De qué color es el gorro del primero?',
+          opciones: ['Rojo', 'Azul', 'No se puede saber'], correcta: 0,
+          pistas: ['¿Qué tendría que ver el último para estar seguro de su color?', 'El último no ve dos gorros azules. Si el de en medio viera uno azul delante, ¿qué sabría del suyo?'],
+          explica: 'Si los dos de delante llevaran azul, el último sabría que el suyo es rojo. Como no lo sabe, hay al menos un rojo entre ellos. Si el primero llevara azul, el de en medio sabría que el rojo es el suyo. Tampoco lo sabe, así que el primero lleva rojo.'
+        },
+        {
+          tipo: 'cerillas', titulo: 'Dos cerillas', igualdad: '5+6=7', mueve: 2,
+          texto: 'Ahora hay que mover dos cerillas para que la cuenta sea correcta.\n\nNo se puede quitar ninguna, y el signo igual no se toca.',
+          pistas: ['El signo cambia.', 'Una cerilla sale del signo más y la otra, de la última cifra.', 'El resultado de la cuenta es 1.'],
+          explica: 'El signo más pierde una cerilla y el 7 otra. Con ellas, el 5 pasa a ser un 9 y el 6 un 8: 9 − 8 = 1.'
+        },
+        {
+          tipo: 'solyluna', titulo: 'Eclipse', inicio: '......LL.SS....SS..........S...L..SS..S.........................',
+          texto: 'Pon un sol o una luna en cada casilla.\n\n- En cada fila y en cada columna hay cuatro soles y cuatro lunas.\n- Nunca hay tres iguales seguidos, ni en fila ni en columna.',
+          pistas: ['Busca primero las parejas de iguales: a sus dos lados va lo contrario.', 'Cuando una línea ya tenga cuatro iguales, el resto es del otro tipo.', 'La primera fila es sol, sol, luna, sol, luna, sol, luna, luna.'],
+          explica: 'Solo había once casillas dadas y aun así la solución es única.'
+        },
+        {
+          tipo: 'saltos', titulo: 'Que solo quede una', final: 24, tablero: ['  o.o  ', '  o.o  ', '..ooo..', '.o.o.o.', '.o...o.', '  ...  ', '  ...  '],
+          texto: 'Una boya salta en línea recta por encima de otra que tenga al lado y cae en el hueco de detrás. La boya saltada desaparece. En diagonal no vale.\n\nDeja una sola boya, y que sea en el centro.',
+          pistas: ['No dejes boyas sueltas en los bordes: luego cuesta traerlas.', 'Empieza por la tercera columna: la boya de la segunda fila salta hacia abajo.', 'El segundo salto es en la tercera fila: la boya de su quinta columna salta hacia la izquierda.'],
+          explica: 'Son doce boyas y once saltos: en cada uno desaparece exactamente una.'
+        }
+      ]
+    },
+    {
+      id: 'ciudad-sumergida', nombre: 'Ciudad Sumergida', isla: 'cupula', arena: '#b9d3c4', monte: '#3f8f8f',
+      frase: 'Sus calles siguen ahí, esperando a quien sepa leerlas.',
+      pruebas: [
+        {
+          tipo: 'enlaces', titulo: 'Las tuberías de la ciudad', tablero: ['...c.b.', '.e.d.c.', '.......', '.......', '.....e.', '.b.a.d.', '.a.....'],
+          texto: 'Une cada número con su pareja mediante una línea.\n\n- Las líneas no se cruzan ni comparten casilla.\n- Al terminar no puede quedar ninguna casilla libre.',
+          pistas: ['Son pocas parejas para tanto tablero: las líneas dan rodeos largos.', 'La línea del 2 baja por el borde derecho y recorre la fila de abajo.', 'La línea del 4 pasa por la esquina de arriba a la izquierda y baja hasta la cuarta fila.'],
+          explica: 'El camino más corto casi nunca sirve aquí: hay que llenar la ciudad entera.'
+        },
+        {
+          tipo: 'cifras', titulo: 'El número del portal', numeros: [3, 5, 8, 9, 50], meta: 587,
+          texto: 'Consigue el número de arriba sumando, restando, multiplicando o dividiendo los de abajo.\n\n- Cada número se usa una vez como mucho, y no hace falta usarlos todos.\n- El resultado de cada cuenta se puede usar en la siguiente.',
+          pistas: ['587 está cerca de 600.', '600 es 50 × 12.', 'De 600 a 587 van 13, y 13 es 8 + 5.'],
+          explica: '9 + 3 = 12, 50 × 12 = 600, 8 + 5 = 13 y 600 − 13 = 587.'
+        },
+        {
+          tipo: 'parcelas', titulo: 'El plano de los barrios', tablero: [[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 10, 12, 0, 0], [0, 0, 0, 8, 0, 0, 0, 0], [0, 0, 12, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 10, 12, 0, 0]],
+          texto: 'Divide toda la ciudad en rectángulos.\n\nCada uno contiene un solo número, que dice cuántas casillas ocupa.',
+          pistas: ['Los dos 10 solo pueden ser rectángulos de 2 × 5: ninguna otra forma cabe en el tablero.', 'El 10 de arriba ocupa la esquina de arriba a la izquierda, y el de abajo, la de abajo a la izquierda.', 'El 8 es un rectángulo de dos columnas y cuatro filas, en el centro.'],
+          explica: 'Solo seis números para 64 casillas: cuantos menos números hay, más pesa cada uno.'
+        },
+        {
+          tipo: 'laberinto', titulo: 'Calles inundadas', niebla: true, plano: ['#####################', '#S#.....#...#.....#.#', '#.#.#.###.#.###.#.#.#', '#...#.#...#....b#.A.#', '#####.#############.#', '#.......#.......#...#', '#.#######.#.#####.###', '#.#.......#.....#.#.#', '#.#.###########.#.#.#', '#.#.....#.....#.#.#.#', '#.#####.#.###.#.#.#.#', '#.......#...#.#...#.#', '#.#########.#######.#', '#.#.#a....#.........#', '#.#.#.#.#.#.#.#####.#', '#.#...#.#.#.#...#...#', '#.#####.#.###.#.#B###', '#.......#...#.#.#.#.#', '###########.###.#.#.#', '#...............#..M#', '#####################'],
+          texto: 'Esta vez hay niebla y puertas cerradas a la vez. Solo ves lo que tienes cerca.\n\nBusca las dos llaves, abre las puertas con su mismo número y llega al faro.',
+          pistas: ['Fíjate en por dónde has pasado: lo descubierto no se vuelve a tapar.', 'La llave 1 está abajo, hacia la izquierda.', 'La llave 2 está arriba, a la derecha. Su puerta es la que da paso al faro, abajo a la derecha.'],
+          explica: 'Sin ver el plano, lo mejor es explorar con orden: seguir siempre la misma pared y volver solo cuando se acaba el camino.'
+        },
+        {
+          tipo: 'respuesta', titulo: 'Cuatro pesas', modo: 'num', valor: ['27'], unidad: 'kilos',
+          texto: 'Un mercader tiene una balanza de dos platos y solo cuatro pesas. Con ellas puede pesar cualquier mercancía de 1, 2, 3… hasta 40 kilos justos.\n\nEl truco: puede poner pesas en los dos platos, también junto a la mercancía.\n\n¿Cuántos kilos pesa la mayor de las cuatro?',
+          pistas: ['Con una pesa de 1 y otra de 3 ya puedes pesar 1, 2, 3 y 4 kilos. Para pesar 2, pones el 3 en un plato y el 1 junto a la mercancía.', 'Entre las cuatro suman 40 kilos.', 'La tercera pesa es de 9 kilos.'],
+          explica: 'Las pesas son de 1, 3, 9 y 27 kilos: cada una es el triple de la anterior. Cada pesa puede ir en un plato, en el otro o quedarse fuera, y así salen todos los pesos hasta 40.'
+        },
+        {
+          tipo: 'vasos', titulo: 'El laboratorio hundido',
+          texto: 'Ocho colores mezclados y solo dos tubos vacíos. Ordénalos hasta que cada tubo lleno tenga un solo color.\n\nSolo se puede echar el color de arriba, sobre otro igual o en un tubo vacío.',
+          tubos: ['fbha', 'dgcg', 'gbgh', 'dehc', 'cead', 'beaf', 'ebcf', 'hdaf', '', ''],
+          pistas: ['Cuenta qué color aparece más veces arriba: ese es el que conviene juntar primero.', 'El color 6 está arriba en tres tubos.', 'Echa en un tubo vacío el color 6 de los tubos 6, 7 y 8.'],
+          explica: 'Con tantos colores conviene concentrarse en terminar uno y liberar su tubo antes de tocar los demás.'
+        }
+      ]
+    },
+    {
+      id: 'ojo-tormenta', nombre: 'Ojo de la Tormenta', isla: 'rayo', arena: '#c3c6d8', monte: '#4a4f78',
+      frase: 'Lo más difícil del viaje está en el centro.',
+      final: '¡La tormenta se ha rendido!', alAcabar: 'El viento se calma y, por primera vez, se ven encendidos los veinte faros a la vez.',
+      pruebas: [
+        {
+          tipo: 'numeros', titulo: 'Paso a paso hasta 49', tablero: [[0, 0, 0, 46, 0, 48, 49], [0, 1, 44, 0, 0, 0, 0], [0, 0, 0, 42, 0, 0, 0], [0, 0, 0, 0, 0, 29, 36], [0, 0, 0, 0, 0, 0, 35], [10, 0, 14, 0, 0, 0, 0], [0, 0, 13, 0, 0, 32, 0]],
+          texto: 'Rellena el tablero con los números del 1 al 49, sin repetir ninguno.\n\nCada número tiene que estar en una casilla pegada a la del siguiente: arriba, abajo, a la izquierda o a la derecha. En diagonal no vale.',
+          pistas: ['Entre el 46 y el 48 solo falta uno. Empieza por ahí.', 'La esquina de arriba a la izquierda es el 3.', 'La primera columna, de arriba abajo, es 3, 4, 5, 8, 9, 10 y 11.'],
+          explica: 'Los tramos cortos encierran a los largos y les van quitando opciones.'
+        },
+        {
+          tipo: 'flota', titulo: 'La flota en la tormenta', filas: [0, 3, 3, 2, 1, 4, 1, 4], columnas: [3, 2, 2, 3, 2, 2, 3, 1], barcos: [4, 3, 3, 2, 2, 2, 1, 1], dados: '.........................................B.............~........',
+          texto: 'Descubre dónde están los ocho barcos de la lista.\n\n- Los números dicen cuántas casillas con barco hay en cada fila y columna.\n- Los barcos van rectos, en horizontal o en vertical.\n- Dos barcos nunca se tocan, ni siquiera en diagonal.',
+          pistas: ['Ninguna columna llega a cuatro. ¿Dónde puede ir el barco de cuatro?', 'El barco de cuatro va en la última fila, de la segunda columna a la quinta.', 'Los dos barcos de tres van en vertical: uno en la primera columna y otro en la séptima.'],
+          explica: 'Al colocar el barco grande, su entorno queda convertido en agua y el resto empieza a encajar.'
+        },
+        {
+          tipo: 'opcion', titulo: 'La fecha secreta', fijo: true,
+          texto: 'La capitana botó su barco uno de estos diez días:\n- 4, 5 o 9 de marzo\n- 7 u 8 de abril\n- 3 o 5 de junio\n- 3, 4 o 7 de octubre\n\nA Nora le dice en secreto solo el mes, y a Teo, solo el número del día. Los dos conocen la lista. Entonces hablan:\n\nNora: «No sé la fecha, pero estoy segura de que Teo tampoco la sabe».\nTeo: «Antes no la sabía, pero ahora sí».\nNora: «Pues entonces yo también».\n\n¿Qué día fue?',
+          opciones: ['9 de marzo', '8 de abril', '3 de junio', '5 de junio', '4 de octubre', '7 de octubre'], correcta: 3,
+          pistas: ['Hay dos números que salen una sola vez en la lista: el 8 y el 9. Con ellos, Teo sabría la fecha al momento.', 'Nora está segura de que Teo no la sabe, así que su mes no es marzo ni abril.', 'Quedan junio y octubre. Teo ya lo sabe, así que su número no es el 3, que está en los dos meses.'],
+          explica: 'Quedan el 5 de junio, el 4 de octubre y el 7 de octubre. Si fuera octubre, Nora seguiría dudando entre dos días. Como lo sabe, es el 5 de junio.'
+        },
+        {
+          tipo: 'enlaces', titulo: 'Rayos sin tocarse', tablero: ['........', 'ab......', '..de....', '....fe..', '.f......', '..cb.dc.', 'a.......', '........'],
+          texto: 'Une cada número con su pareja mediante una línea.\n\n- Las líneas no se cruzan ni comparten casilla.\n- Al terminar no puede quedar ninguna casilla libre.',
+          pistas: ['Una de las líneas recorre casi todo el borde del tablero.', 'Es la del 1: sale hacia arriba y da la vuelta entera hasta la esquina de abajo a la izquierda.', 'La línea del 4 va por dentro, pegada a la del 1, por arriba y por la derecha.'],
+          explica: 'Con el borde resuelto, el tablero se queda en uno más pequeño, y dentro se puede repetir la misma idea.'
+        },
+        {
+          tipo: 'cajas', titulo: 'La bodega', plano: ['########', '# ##   #', '#      #', '# # @$$#', '#x  #$x#', '#     ##', '#x # ###', '########'],
+          texto: 'Empuja las tres cajas hasta las marcas.\n\nSolo puedes empujar, nunca tirar, y solo una caja a la vez.',
+          pistas: ['Ninguna caja debe acabar en un rincón que no tenga marca.', 'No hace falta terminar una caja antes de tocar otra: a veces hay que apartarla un poco.', 'Primeros pasos: arriba, derecha, derecha, abajo, izquierda, arriba.'],
+          explica: 'El orden lo es todo: una caja colocada demasiado pronto puede cerrar el paso a las demás.'
+        },
+        {
+          tipo: 'caballo', titulo: 'El último viaje', n: 6, salida: 0,
+          texto: 'Lleva el caballo por las 36 casillas sin pisar ninguna dos veces.\n\nSe mueve como en el ajedrez: dos casillas en línea recta y una de lado.',
+          pistas: ['Ve primero por los bordes y las esquinas, y deja el centro para el final.', 'Antes de cada salto, cuenta cuántas salidas libres tendría cada casilla y elige la que menos tenga.', 'Un comienzo que funciona: segunda fila, tercera columna; primera fila, quinta columna; y tercera fila, sexta columna.'],
+          explica: 'Hay muchísimos recorridos posibles y tú has encontrado uno. Con él se enciende el faro del centro de la tormenta.'
         }
       ]
     }

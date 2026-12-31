@@ -8,6 +8,10 @@ const alPulsar = (g, f) => {
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
 };
 
+/* Cuatro flechas en pantalla; f recibe (fila, columna) */
+const cruceta = f => crea('div', { className: 'cruceta' }, ...[['arriba', 'ArrowUp', 0], ['izquierda', 'ArrowLeft', 270], ['abajo', 'ArrowDown', 180], ['derecha', 'ArrowRight', 90]].map(([n, k, g]) =>
+  crea('button', { type: 'button', className: 'btn flecha-l ' + n, 'aria-label': n, onclick: () => f(...DIR4[k]), html: `<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${g}deg)"><path d="M12 19V6M6 12L12 5L18 12"/></svg>` })));
+
 /* ---------- Puentes entre islotes ----------
    islas: [columna, fila, puentes que necesita] */
 PRUEBAS.puentes = (caja, d, api) => {
@@ -202,9 +206,8 @@ PRUEBAS.laberinto = (caja, d, api) => {
   });
   svg.addEventListener('pointercancel', () => { ini = null; });
   caja.addEventListener('keydown', e => { const m = DIR4[e.key]; if (m) { e.preventDefault(); sigue(...m); } });
-  const fl = (n, k, g) => crea('button', { type: 'button', className: 'btn flecha-l ' + n, 'aria-label': n, onclick: () => sigue(...DIR4[k]), html: `<svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${g}deg)"><path d="M12 19V6M6 12L12 5L18 12"/></svg>` });
   pinta();
-  caja.append(svg, estado, crea('div', { className: 'cruceta' }, fl('arriba', 'ArrowUp', 0), fl('izquierda', 'ArrowLeft', 270), fl('abajo', 'ArrowDown', 180), fl('derecha', 'ArrowRight', 90)),
+  caja.append(svg, estado, cruceta(sigue),
     crea('p', { className: 'nota' }, corr ? 'Desliza el dedo o usa las flechas.' : 'Arrastra el barco con el dedo o usa las flechas.'));
 };
 
