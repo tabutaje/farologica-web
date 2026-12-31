@@ -33,7 +33,7 @@ PRUEBAS.puentes = (caja, d, api) => {
     if (!I.every((t, i) => grado(i) === t[2])) return;
     const ok = new Set([0]), cola = [0];
     while (cola.length) { const x = cola.pop(); E.forEach(o => { if (!o.n || (o.a !== x && o.b !== x)) return; const y = o.a === x ? o.b : o.a; if (!ok.has(y)) { ok.add(y); cola.push(y); } }); }
-    if (ok.size === I.length) api.ganar(); else api.aviso('Los números cuadran, pero hay islotes aislados del resto.');
+    if (ok.size === I.length) api.ganar(); else api.aviso('Los números cuadran, pero hay islotes que se han quedado sueltos.');
   };
   E.forEach((e, k) => {
     const p = `M${X(e.a)} ${Y(e.a)}L${X(e.b)} ${Y(e.b)}`;
@@ -165,13 +165,13 @@ PRUEBAS.laberinto = (caja, d, api) => {
   function un(a, b) {
     if (!puede(a, b)) return false;
     y += a * paso; x += b * paso; const c = P[y][x];
-    if ('ab'.includes(c) && !tengo.has(c)) { tengo.add(c); api.son('boya', 2); api.aviso(`Tienes la llave ${NUM[c]}. Su puerta queda abierta.`); }
+    if ('ab'.includes(c) && !tengo.has(c)) { tengo.add(c); api.son('boya', 2); api.aviso(`Tienes la llave ${NUM[c]}. Ya puedes pasar por su puerta.`); }
     return true;
   }
   /* Avanza hasta el siguiente cruce, llave o pared */
   function sigue(a, b) {
     if (fin) return;
-    if (!puede(a, b)) { const c = P[y + a]?.[x + b]; if (c && 'AB'.includes(c)) api.aviso(`Puerta cerrada: hace falta la llave ${NUM[c.toLowerCase()]}.`); return; }
+    if (!puede(a, b)) { const c = P[y + a]?.[x + b]; if (c && 'AB'.includes(c)) api.aviso(`Esta puerta está cerrada. Necesitas la llave ${NUM[c.toLowerCase()]}.`); return; }
     if (corr) while (un(a, b)); else do { const antes = tengo.size; un(a, b); if (tengo.size > antes || P[y][x] === 'M' || (a ? puede(0, 1) || puede(0, -1) : puede(1, 0) || puede(-1, 0))) break; } while (puede(a, b));
     mov++; api.son('agua'); pinta();
   }

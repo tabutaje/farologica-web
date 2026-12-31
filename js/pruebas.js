@@ -117,7 +117,7 @@ PRUEBAS.memoria = (caja, d, api) => {
     if (!escucha) return;
     brilla(i, 180);
     if (i !== sec[pos]) {
-      escucha = false; api.fallar('Esa no era. Mira la secuencia otra vez.');
+      escucha = false; api.fallar('Esa no era. Fíjate otra vez en el orden.');
       setTimeout(() => api.vivo() && muestra(), 1100); return;
     }
     if (++pos < sec.length) return;
@@ -259,7 +259,7 @@ PRUEBAS.sudoku = (caja, d, api) => {
     b.setAttribute('aria-label', `Fila ${mira(i)[0] + 1}, columna ${mira(i)[1] + 1}: ${v[i] || 'vacía'}`);
   });
   const pon = x => {
-    if (sel < 0 || fija[sel]) return api.aviso('Esa casilla viene dada. Elige una vacía.');
+    if (sel < 0 || fija[sel]) return api.aviso('Ese número no se puede cambiar. Elige una casilla vacía.');
     v[sel] = x; api.son('toque'); pinta();
     if (v.every(Boolean)) { if (v.join('') === d.solucion) api.ganar(); else api.aviso('Está lleno, pero hay números repetidos.'); }
   };
@@ -461,11 +461,11 @@ PRUEBAS.balanza = (caja, d, api) => {
       type: 'button', className: 'moneda ' + (x < 0 ? 'izq' : x > 0 ? 'der' : ''), 'aria-label': `Moneda ${i + 1}, ${x < 0 ? 'plato izquierdo' : x > 0 ? 'plato derecho' : 'fuera'}`,
       onclick: () => { donde[i] = x === 0 ? -1 : x === -1 ? 1 : 0; api.son('toque'); pinta(0); }
     }, crea('b', {}, String(i + 1)), crea('small', {}, x < 0 ? 'izq.' : x > 0 ? 'der.' : 'fuera'))));
-    estado.textContent = `Pesadas disponibles: ${d.pesadas - usadas}`;
+    estado.textContent = `Pesadas que te quedan: ${d.pesadas - usadas}`;
   }
   const pesar = () => {
     const a = lado(-1), b = lado(1);
-    if (usadas >= d.pesadas) return api.aviso('Ya no quedan pesadas. Señala la moneda falsa.');
+    if (usadas >= d.pesadas) return api.aviso('Ya no puedes pesar más. Di cuál es la moneda falsa.');
     if (!a.length || a.length !== b.length) return api.aviso('Pon el mismo número de monedas en cada plato.');
     const r = { '-1': [], 0: [], 1: [] };
     casos.forEach(([m, s]) => r[a.includes(m) ? -s : b.includes(m) ? s : 0].push([m, s]));
@@ -517,7 +517,7 @@ PRUEBAS.hanoi = (caja, d, api) => {
     });
     estado.textContent = `Movimientos: ${mov} · Mínimo: ${2 ** d.discos - 1}`;
   };
-  pinta(); caja.append(crea('div', { className: 'hanoi' }, ...bs), estado, crea('p', { className: 'nota' }, 'Toca el poste de origen y después el de destino.'));
+  pinta(); caja.append(crea('div', { className: 'hanoi' }, ...bs), estado, crea('p', { className: 'nota' }, 'Toca el poste del que quieres coger la pieza y luego el poste donde la quieres dejar.'));
 };
 
 /* ---------- Losas deslizantes ---------- */
@@ -553,7 +553,7 @@ PRUEBAS.reinas = (caja, d, api) => {
   const F = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 37L16 16H24L26 37Z" fill="#fff"/><path d="M15.4 22H24.6L25 28H15Z" fill="#f0402c"/><rect x="15" y="9" width="10" height="7" fill="#ffe66b"/><path d="M13 9Q20 1 27 9Z" fill="#f0402c"/></svg>';
   const bs = [...Array(n * n)].map((_, i) => crea('button', {
     type: 'button', className: 'escaque' + ((Math.floor(i / n) + i) % 2 ? ' osc' : '') + (fijas.has(i) ? ' dada' : ''), onclick: () => {
-      if (fijas.has(i)) return api.aviso('Ese faro viene puesto.');
+      if (fijas.has(i)) return api.aviso('Ese faro no se puede quitar.');
       if (!puesta.delete(i)) puesta.add(i);
       api.son('toque'); pinta(); if (puesta.size === n && !bs.some(b => b.classList.contains('choca'))) api.ganar();
     }

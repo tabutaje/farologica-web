@@ -88,7 +88,7 @@ PRUEBAS.enlaces = (caja, d, api) => {
     svg.querySelector('.lineas').innerHTML = L.map((l, k) => cam[l].length > 1 ? `<path d="M${cam[l].map(i => centro(i, n)).join('L')}" stroke="${TINTES[k]}"/>` : '').join('');
     const libres = [...T].filter((c, i) => c === '.' && !de(i)).length, u = L.filter(entera).length;
     estado.textContent = `Parejas: ${u} de ${L.length} · Casillas libres: ${libres}`;
-    if (u === L.length) { if (!libres) api.ganar(); else api.aviso('Las parejas están unidas, pero quedan casillas libres.'); }
+    if (u === L.length) { if (!libres) api.ganar(); else api.aviso('Ya has unido las parejas, pero quedan casillas libres.'); }
   }
   pinta(); caja.append(svg, estado, nota('Arrastra desde un número hasta su pareja. Toca un número para borrar su línea.'));
 };
@@ -128,7 +128,7 @@ PRUEBAS.flota = (caja, d, api) => {
   const n = d.filas.length, v = [...d.dados].map(c => '.B~'.indexOf(c)), estado = linea(), lista = crea('div', { className: 'astillero' });
   const B = i => v[i] === 1, L = [...Array(n).keys()];
   const cf = L.map(y => crea('b', {}, d.filas[y])), cc = L.map(x => crea('b', {}, d.columnas[x]));
-  const bs = v.map((_, i) => crea('button', { type: 'button', className: 'mar' + (d.dados[i] !== '.' ? ' dada-f' : ''), onclick: () => { if (d.dados[i] !== '.') return api.aviso('Esa casilla ya viene dada.'); v[i] = (v[i] + 1) % 3; api.son(v[i] === 1 ? 'piedra' : 'toque'); pinta(); } }));
+  const bs = v.map((_, i) => crea('button', { type: 'button', className: 'mar' + (d.dados[i] !== '.' ? ' dada-f' : ''), onclick: () => { if (d.dados[i] !== '.') return api.aviso('Esa casilla no se puede cambiar.'); v[i] = (v[i] + 1) % 3; api.son(v[i] === 1 ? 'piedra' : 'toque'); pinta(); } }));
   /* Barcos formados: cada grupo de casillas seguidas */
   function grupos() {
     const r = [], u = new Set(); let choca = false;
@@ -152,7 +152,7 @@ PRUEBAS.flota = (caja, d, api) => {
     const { r, choca } = grupos(), q = [...r];
     lista.replaceChildren(...d.barcos.map(l => { const k = q.indexOf(l); if (k >= 0) q.splice(k, 1); return crea('span', { className: k >= 0 ? 'hecho-f' : '', html: '<i></i>'.repeat(l) }); }));
     estado.textContent = `Casillas de barco: ${v.filter(x => x === 1).length} de ${d.barcos.reduce((a, b) => a + b)}`;
-    if (nf.every((c, i) => c === d.filas[i]) && nc.every((c, i) => c === d.columnas[i])) { if (choca) api.aviso('Hay barcos que se tocan en diagonal.'); else if (r.join() === [...d.barcos].sort((a, b) => b - a).join()) api.ganar(); else api.aviso('Las cuentas cuadran, pero los barcos no son los de la lista.'); }
+    if (nf.every((c, i) => c === d.filas[i]) && nc.every((c, i) => c === d.columnas[i])) { if (choca) api.aviso('Hay barcos que se tocan por la esquina.'); else if (r.join() === [...d.barcos].sort((a, b) => b - a).join()) api.ganar(); else api.aviso('Las cuentas cuadran, pero los barcos no son los de la lista.'); }
   }
   const G = [crea('span'), ...cc]; L.forEach(y => G.push(cf[y], ...bs.slice(y * n, y * n + n)));
   pinta(); caja.append(lista, crea('div', { className: 'flota', style: `--n:${n}` }, ...G), estado, nota('Un toque: barco. Dos: agua. Tres: lo borra.'));
@@ -303,7 +303,7 @@ PRUEBAS.numeros = (caja, d, api) => {
     svg.innerHTML = g.map((v, i) => `<rect x="${i % n * 50 + 1.5}" y="${Math.floor(i / n) * 50 + 1.5}" width="47" height="47" rx="6" class="cas${T[i] ? ' fija-n' : ''}${sel === i ? ' sel-n' : ''}"/>`).join('') + `<g class="lineas senda">${h}</g>` + g.map((v, i) => v ? `<text x="${i % n * 50 + 25}" y="${Math.floor(i / n) * 50 + 33}" class="${T[i] ? '' : 'mio'}">${v}</text>` : '').join('');
     sentido.textContent = w > 0 ? 'Contando hacia arriba' : 'Contando hacia abajo';
     const q = g.filter(v => !v).length; estado.textContent = q ? `Casillas vacías: ${q}` + (sel >= 0 ? ` · Desde el ${g[sel]}` : '') : '';
-    if (!q) { if (pos.slice(2).every((p, k) => vecinas(p, pos[k + 1], n))) api.ganar(); else api.aviso('Está lleno, pero hay un salto en el camino.'); }
+    if (!q) { if (pos.slice(2).every((p, k) => vecinas(p, pos[k + 1], n))) api.ganar(); else api.aviso('Está lleno, pero hay dos números seguidos que no se tocan.'); }
   }
   pinta(); caja.append(svg, estado, sentido, nota('Arrastra desde un número y se irán escribiendo los siguientes. Con el botón cuentas hacia atrás. Toca dos veces un número rojo para borrarlo, junto con los que lo siguen.'));
 };
@@ -316,7 +316,7 @@ PRUEBAS.cifras = (caja, d, api) => {
   const toca = i => {
     api.son('toque'); if (sel < 0 || !op || sel === i) { sel = sel === i ? -1 : i; if (sel < 0) op = null; return pinta(); }
     const a = e.l[sel], b = e.l[i], r = { '+': a + b, '−': a - b, '×': a * b, '÷': a / b }[op];
-    if (r <= 0) return api.aviso('El resultado tiene que ser mayor que cero.'); if (r % 1) return api.aviso(`${a} no se puede dividir exactamente entre ${b}.`);
+    if (r <= 0) return api.aviso('El resultado tiene que ser mayor que cero.'); if (r % 1) return api.aviso(`${a} entre ${b} no da un número entero.`);
     mem.guarda(e); const s = sel; e = { l: [...e.l.filter((_, k) => k !== s && k !== i), r], h: [...e.h, `${a} ${op} ${b} = ${r}`] }; sel = -1; op = null; pinta();
     if (r === d.meta) api.ganar();
   };
