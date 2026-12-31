@@ -305,7 +305,7 @@ PRUEBAS.numeros = (caja, d, api) => {
     const q = g.filter(v => !v).length; estado.textContent = q ? `Casillas vacías: ${q}` + (sel >= 0 ? ` · Desde el ${g[sel]}` : '') : '';
     if (!q) { if (pos.slice(2).every((p, k) => vecinas(p, pos[k + 1], n))) api.ganar(); else api.aviso('Está lleno, pero hay un salto en el camino.'); }
   }
-  pinta(); caja.append(svg, estado, sentido, nota('Arrastra desde un número y se irán escribiendo los siguientes. Toca dos veces uno tuyo para borrarlo.'));
+  pinta(); caja.append(svg, estado, sentido, nota('Arrastra desde un número y se irán escribiendo los siguientes. Con el botón cuentas hacia atrás. Toca dos veces un número rojo para borrarlo, junto con los que lo siguen.'));
 };
 
 /* ---------- Cifras ---------- */
