@@ -47,7 +47,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'luces', titulo: 'Encender los faroles', n: 3, pulsos: [0, 8],
-          texto: 'Al tocar un farol cambian él y sus vecinos de arriba, abajo, izquierda y derecha. Déjalos todos encendidos.',
+          texto: 'Al tocar un farol cambian él y sus vecinos de arriba, abajo, izquierda y derecha: los encendidos se apagan y los apagados se encienden.\n\nDéjalos todos encendidos.',
           pistas: ['Se resuelve con solo dos toques.', 'Mira las esquinas: hay dos que lo arreglan todo.'],
           explica: 'Bastaba tocar dos esquinas opuestas. Tocar dos veces el mismo farol lo deja como estaba, así que nunca hace falta repetir.'
         }
@@ -69,12 +69,12 @@ const NIVELES = (() => {
           tipo: 'opcion', titulo: 'Las hijas de la farera',
           texto: 'La madre de Marina tiene cinco hijas. Cuatro se llaman Lala, Lele, Lili y Lolo. ¿Cómo se llama la quinta?',
           opciones: ['Lulu', 'Marina', 'Luna', 'No se puede saber'], correcta: 1,
-          pistas: ['Vuelve a leer las cinco primeras palabras.'],
+          pistas: ['Vuelve a leer despacio el principio del enunciado.'],
           explica: 'La quinta es Marina. El enunciado ya lo decía al hablar de «la madre de Marina».'
         },
         {
           tipo: 'ordenar', titulo: 'La regata',
-          texto: 'Coloca los barcos en su orden de llegada.',
+          texto: 'Coloca los barcos en su orden de llegada, siguiendo las pistas.',
           extremos: ['Primero', 'Último'], dibujo: 'barco',
           items: [
             { id: 'M', nombre: 'Amarillo', color: '#ffc93c' }, { id: 'V', nombre: 'Verde', color: '#3fa85b' },
@@ -100,7 +100,7 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'rio', titulo: 'La barca pequeña',
-          texto: 'Lleva todo a la otra orilla. En la barca solo cabes tú y una cosa más. Sin ti delante, el zorro se come a la gallina y la gallina se come el maíz.',
+          texto: 'Lleva el zorro, la gallina y el maíz a la otra orilla. En la barca solo cabes tú y una cosa más.\n\nCuidado con lo que dejas solo en una orilla: el zorro se come a la gallina y la gallina se come el maíz.',
           cosas: [{ id: 'zorro', nombre: 'Zorro' }, { id: 'gallina', nombre: 'Gallina' }, { id: 'maiz', nombre: 'Maíz' }],
           peligros: [['zorro', 'gallina', 'El zorro se ha comido a la gallina.'], ['gallina', 'maiz', 'La gallina se ha comido el maíz.']],
           pistas: ['El primer viaje solo puede ser con la gallina.', 'También se puede traer algo de vuelta.'],
@@ -108,7 +108,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'respuesta', titulo: 'El caracol y el pozo', modo: 'num', valor: ['8'], unidad: 'días',
-          texto: 'Un caracol está en el fondo de un pozo de 10 metros. Cada día sube 3 metros y cada noche resbala 2. ¿En qué día llega al borde?',
+          texto: 'Un caracol está en el fondo de un pozo de 10 metros. Cada día sube 3 metros y cada noche, mientras duerme, resbala 2.\n\n¿Qué día llega al borde?',
           pistas: ['No es 10. ¿Qué pasa el día en que toca el borde?', 'Mira a qué altura está al amanecer del octavo día.'],
           explica: 'Avanza 1 metro por día completo, así que tras 7 días está a 7 metros. El día 8 sube 3, llega al borde y ya no resbala.'
         },
@@ -120,7 +120,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'sudoku', titulo: 'Sudoku de cuatro', n: 4, alto: 2, ancho: 2,
-          texto: 'Pon del 1 al 4 sin repetir en ninguna fila, columna ni bloque.',
+          texto: 'Rellena los huecos con números del 1 al 4. No se puede repetir ninguno en la misma fila, en la misma columna ni en el mismo bloque de 2 × 2.',
           inicio: '0300200301404000', solucion: '1324241331424231',
           pistas: ['En la tercera fila solo faltan el 2 y el 3.', 'La primera columna ya tiene un 2, así que la tercera fila empieza por 3.'],
           explica: 'Un sudoku se resuelve descartando: en cada hueco solo cabe lo que no está en su fila, su columna ni su bloque.'
@@ -140,7 +140,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'opcion', titulo: 'Los tres cofres',
-          texto: 'Solo una de las tres inscripciones dice la verdad. ¿Dónde está el tesoro?',
+          texto: 'Hay un tesoro en uno de estos cofres. De las tres inscripciones, solo una dice la verdad; las otras dos mienten.\n\n¿Dónde está el tesoro?',
           carteles: [['Cofre rojo', 'El tesoro está aquí.'], ['Cofre azul', 'El tesoro no está aquí.'], ['Cofre verde', 'El tesoro no está en el rojo.']],
           opciones: ['En el rojo', 'En el azul', 'En el verde'], correcta: 1, fijo: true,
           pistas: ['Supón que está en el rojo y cuenta cuántas inscripciones serían verdad.', 'Haz lo mismo con los otros dos. Solo uno da una única verdad.'],
@@ -148,7 +148,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'opcion', titulo: 'La vidriera rota', figuras: true, grafico: FIG.matriz(m4),
-          texto: '¿Qué pieza completa la vidriera?',
+          texto: 'Cada fila y cada columna siguen una norma. ¿Qué pieza falta?',
           opciones: [[3, 3, 2], [3, 2, 2], [4, 3, 2], [3, 3, 1], [0, 3, 2], [4, 3, 1]].map(o => FIG.svg(g(...o))), correcta: 0,
           nombres: ['Tres triángulos llenos', 'Dos triángulos llenos', 'Tres cuadrados llenos', 'Tres triángulos rayados', 'Tres círculos llenos', 'Tres cuadrados rayados'],
           pistas: ['Mira por separado la cantidad, el relleno y la forma.', 'La cantidad cambia por columnas y el relleno por filas.'],
@@ -174,19 +174,19 @@ const NIVELES = (() => {
         },
         {
           tipo: 'canales', titulo: 'Los canales', n: 4,
-          texto: 'Gira las piezas para que el agua del manantial llegue a todas.',
+          texto: 'Toca las piezas para girarlas. El agua sale del círculo blanco y tiene que llegar a todas.',
           pistas: ['Empieza por los bordes y las esquinas: tienen menos posturas posibles.', 'Ninguna boca puede dar a la pared.'],
           explica: 'Las piezas del borde casi se colocan solas, y ellas obligan a las de dentro.'
         },
         {
           tipo: 'respuesta', titulo: 'Apretones de manos', modo: 'num', valor: ['15'], unidad: 'apretones',
-          texto: 'Seis marineros se encuentran en el puerto. Cada uno da la mano una sola vez a todos los demás. ¿Cuántos apretones hay?',
+          texto: 'Seis marineros se encuentran en el puerto. Cada uno da la mano a todos los demás, una sola vez a cada uno.\n\n¿Cuántos apretones de manos hay en total?',
           pistas: ['No es 30: un apretón es cosa de dos.', 'El primero da 5, el segundo ya solo tiene 4 nuevos…'],
           explica: '5 + 4 + 3 + 2 + 1 = 15. O 6 × 5 y a la mitad, porque cada apretón se cuenta dos veces.'
         },
         {
           tipo: 'trazo', titulo: 'El sobre abierto',
-          texto: 'Recorre las ocho líneas sin repetir ninguna.',
+          texto: 'Recorre las ocho líneas sin pasar dos veces por la misma. Toca o arrastra de punto en punto.',
           nodos: [[70, 255], [230, 255], [230, 115], [70, 115], [150, 40]],
           lineas: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [3, 4], [4, 2]],
           pistas: ['Cuenta cuántas líneas salen de cada punto.', 'Hay que empezar en una de las dos esquinas de abajo.'],
@@ -194,7 +194,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'luces', titulo: 'Más faroles', n: 4, pulsos: [1, 6, 8, 15],
-          texto: 'La misma norma de antes, con más faroles. Enciéndelos todos.',
+          texto: 'Al tocar un farol cambian él y sus vecinos de arriba, abajo, izquierda y derecha: los encendidos se apagan y los apagados se encienden.\n\nEsta vez son dieciséis. Déjalos todos encendidos.',
           pistas: ['Se puede hacer con cuatro toques.', 'Trabaja fila a fila: arregla cada una tocando los faroles de la fila de abajo.'],
           explica: 'El orden de los toques da igual. Solo importa qué faroles tocas.'
         }
@@ -206,19 +206,19 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'nonograma', titulo: 'El dibujo escondido', dibujo: ['..#..', '..##.', '..#..', '#####', '.###.'],
-          texto: 'Los números dicen cuántas casillas seguidas van pintadas en cada fila y columna, en orden.',
+          texto: 'Los números de cada fila y columna dicen cuántas casillas seguidas hay que pintar. Por ejemplo, «2 1» son dos seguidas, un hueco de una o más casillas y otra suelta.\n\nPinta las casillas y aparecerá un dibujo.',
           pistas: ['Hay una fila que se pinta entera.', 'La columna del centro también va completa.'],
           explica: 'Era un barquito de vela. Se empieza siempre por las líneas que solo admiten una colocación.'
         },
         {
           tipo: 'balanza', titulo: 'La moneda falsa', n: 8, pesadas: 2,
-          texto: 'Hay ocho monedas y una pesa más que las demás. Encuéntrala con solo dos pesadas.',
+          texto: 'De estas ocho monedas, una es falsa y pesa más que las demás, que pesan todas igual. Averigua cuál es con solo dos pesadas.',
           pistas: ['No pongas cuatro contra cuatro.', 'Pesa tres contra tres y deja dos fuera.'],
           explica: 'Tres contra tres deja como mucho tres sospechosas. Pesa una contra otra: si se equilibran, es la tercera.'
         },
         {
           tipo: 'ordenar', titulo: 'La fila de fareros',
-          texto: 'Cinco fareros están en fila. Colócalos de izquierda a derecha.',
+          texto: 'Cinco fareros están en fila. Colócalos de izquierda a derecha, tal como los ves tú, siguiendo las pistas.',
           extremos: ['Izquierda', 'Derecha'], dibujo: 'farero',
           items: [
             { id: 'A', nombre: 'Ada', color: '#e8412f' }, { id: 'B', nombre: 'Bruno', color: '#2f6fde' }, { id: 'C', nombre: 'Carla', color: '#ffc93c' },
@@ -249,21 +249,21 @@ const NIVELES = (() => {
         },
         {
           tipo: 'respuesta', titulo: 'El candado', modo: 'num', valor: ['407'],
-          texto: 'La clave tiene tres cifras distintas. Descúbrela con estos cinco intentos fallidos.',
+          texto: 'La clave tiene tres cifras distintas. Alguien ha probado estas cinco claves y ninguna era. Al lado de cada una se dice cuántas de sus cifras están en la clave buena; las demás no están.\n\n¿Cuál es la clave?',
           intentos: [['065', 'Una cifra es correcta, pero está mal colocada'], ['237', 'Una cifra es correcta y está en su sitio'], ['806', 'Una cifra es correcta y está en su sitio'], ['965', 'Ninguna cifra es correcta'], ['157', 'Una cifra es correcta y está en su sitio']],
           pistas: ['Empieza por 965: esas tres cifras quedan descartadas.', 'Compara ahora 065 y 806: queda clara una cifra y su sitio.'],
           explica: '965 descarta el 9, el 6 y el 5, así que 065 deja el 0. De 237 y 157 sale el 7 al final. En 806 el 0 va en el centro y el 8 no está. Falta la primera: ni 1, ni 2, ni 3, ni 8. Solo queda el 4.'
         },
         {
           tipo: 'opcion', titulo: 'Dos guardianes',
-          texto: 'Hay dos puertas y dos guardianes: uno siempre miente y otro siempre dice la verdad, pero no sabes cuál es cuál. Le preguntas a uno: «¿Qué puerta diría tu compañero que lleva a la salida?». Te señala la izquierda. ¿Cuál abres?',
+          texto: 'Hay dos puertas, izquierda y derecha, y solo una lleva a la salida. Las vigilan dos guardianes: uno siempre dice la verdad y el otro siempre miente. Los dos saben cuál es la buena y cómo es su compañero, pero tú no sabes quién es quién.\n\nLe preguntas a uno: «Si le pidiera a tu compañero la puerta de salida, ¿cuál me diría?». Te responde: «La izquierda».\n\n¿Qué puerta abres?',
           opciones: ['La izquierda', 'La derecha', 'No se puede saber'], correcta: 1, fijo: true,
           pistas: ['Resuélvelo dos veces: una suponiendo que hablas con el sincero y otra con el mentiroso.'],
           explica: 'El sincero cuenta fielmente la mentira del otro; el mentiroso falsea la verdad del otro. En los dos casos te señalan la puerta mala, así que abres la contraria.'
         },
         {
           tipo: 'deslizante', titulo: 'Losas de lava', n: 3,
-          texto: 'Desliza las losas hasta ordenarlas del 1 al 8, con el hueco al final.',
+          texto: 'Toca una losa que esté junto al hueco para deslizarla. Ordénalas del 1 al 8, con el hueco al final.',
           pistas: ['Coloca primero la fila de arriba y no la toques más.', 'Después coloca la columna izquierda (4 y 7) y gira las que quedan.'],
           explica: 'Fijar primero una fila y luego una columna reduce el problema a girar tres losas alrededor del hueco.'
         }
@@ -275,19 +275,19 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'respuesta', titulo: 'La inscripción cifrada', modo: 'txt', valor: ['PUERTO'],
-          texto: 'En el muro, EDUFD significa BARCA. ¿Qué significa la palabra de la puerta?', serie: ['S', 'X', 'H', 'U', 'W', 'R'],
+          texto: 'En un muro, donde pone EDUFD hay que leer BARCA. La puerta usa la misma clave.\n\n¿Qué palabra se lee en la puerta?', serie: ['S', 'X', 'H', 'U', 'W', 'R'],
           pistas: ['Compara la B con la E, y la A con la D.', 'Cada letra está adelantada tres puestos en el abecedario. Retrocede tres.'],
           explica: 'Cada letra se ha adelantado tres puestos. Al retroceder, SXHUWR es PUERTO. Es el cifrado César.'
         },
         {
           tipo: 'reinas', titulo: 'Faros que no se ven', n: 6, fijas: [1],
-          texto: 'Coloca seis faros. Ninguno puede compartir fila, columna ni diagonal con otro. El primero ya está puesto.',
+          texto: 'Coloca seis faros. No puede haber dos en la misma fila, en la misma columna ni en la misma diagonal. El primero ya está puesto.',
           pistas: ['Hay exactamente un faro en cada fila.', 'En la segunda fila, prueba en la cuarta casilla.'],
           explica: 'Avanzas fila a fila y, si te quedas sin sitio, vuelves atrás y cambias la anterior. Así lo resuelve también un ordenador.'
         },
         {
           tipo: 'opcion', titulo: 'El mosaico', figuras: true, grafico: FIG.matriz(m8.map((x, i) => i === 8 ? null : t(x))),
-          texto: '¿Qué pieza completa el mosaico?',
+          texto: 'Todas las filas siguen la misma norma: la tercera pieza sale de combinar las dos primeras. ¿Qué pieza falta?',
           opciones: [sol8, 'tlerv', 'lrv', 'tb', 'eh', 'tde'].map(x => FIG.svg(t(x))), correcta: 0,
           nombres: ['Línea superior y diagonal', 'Cinco líneas', 'Laterales y línea central', 'Líneas superior e inferior', 'Diagonal y línea horizontal', 'Línea superior y dos diagonales'],
           pistas: ['Superpón mentalmente las dos primeras piezas de cada fila.', '¿Qué pasa con las líneas que aparecen en las dos?'],
@@ -295,13 +295,13 @@ const NIVELES = (() => {
         },
         {
           tipo: 'respuesta', titulo: 'El puente y el farol', modo: 'num', valor: ['17'], unidad: 'minutos',
-          texto: 'Cuatro marineros cruzan un puente de noche con un solo farol. Pasan como mucho dos a la vez, siempre con el farol. Tardan 1, 2, 5 y 10 minutos, y en pareja van al paso del más lento. ¿Cuál es el tiempo mínimo para que crucen todos?',
+          texto: 'Cuatro marineros tienen que cruzar un puente de noche y solo tienen un farol.\n\n- Tardan 1, 2, 5 y 10 minutos en cruzarlo.\n- Pueden cruzar uno o dos a la vez, nunca más.\n- Si van dos, tardan lo que tarda el más lento.\n- Nadie cruza sin el farol, así que alguien tiene que traerlo de vuelta.\n\n¿Cuántos minutos necesitan como mínimo para pasar todos?',
           pistas: ['Se puede bajar de 19. Los dos lentos deberían cruzar juntos.', 'Antes tiene que haber alguien rápido esperando al otro lado para traer el farol.'],
           explica: 'Cruzan 1 y 2 (2), vuelve 1 (1), cruzan 5 y 10 (10), vuelve 2 (2), cruzan 1 y 2 (2). En total, 17.'
         },
         {
           tipo: 'atasco', titulo: 'Flota encallada',
-          texto: 'Otro atasco, bastante más enredado. Saca el barco rojo.',
+          texto: 'Saca el barco rojo por la salida de la derecha. Cada barco solo se mueve hacia delante o hacia atrás: arrástralos. Este atasco está bastante más enredado.',
           tablero: 'J.KKD.J.F.DGAAFI.GCC.I....EBBB..E.HH', minimo: 14,
           pistas: ['Empieza haciendo sitio en la esquina de arriba a la derecha.', 'El barco rojo tendrá que avanzar una casilla y, más tarde, volver atrás.'],
           explica: 'A veces hay que retroceder para avanzar: el rojo se aparta, deja pasar a otro barco y vuelve a su sitio antes de salir.'
@@ -314,7 +314,7 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'sudoku', titulo: 'Sudoku de seis', n: 6, alto: 2, ancho: 3,
-          texto: 'Pon del 1 al 6 sin repetir en ninguna fila, columna ni bloque de 3 × 2.',
+          texto: 'Rellena los huecos con números del 1 al 6. No se puede repetir ninguno en la misma fila, en la misma columna ni en el mismo bloque, de tres casillas de ancho y dos de alto.',
           inicio: '004003030105040510000000012600000001', solucion: '154263236145643512521436312654465321',
           pistas: ['Las filas segunda, tercera y quinta son las que más datos tienen.', 'Busca dónde puede ir el 1 en cada bloque.'],
           explica: 'Con pocas pistas funciona mejor preguntarse «¿dónde cabe el 1 en este bloque?» que «¿qué cabe en este hueco?».'
@@ -340,14 +340,14 @@ const NIVELES = (() => {
         },
         {
           tipo: 'luces', titulo: 'Faroles helados', n: 5, pulsos: [0, 3, 7, 11, 13, 19, 22],
-          texto: 'Veinticinco faroles. Enciéndelos todos.',
+          texto: 'Al tocar un farol cambian él y sus vecinos de arriba, abajo, izquierda y derecha: los encendidos se apagan y los apagados se encienden.\n\nAhora son veinticinco. Déjalos todos encendidos.',
           pistas: ['Baja fila a fila: toca justo debajo de cada farol apagado.', 'Si al final queda algo apagado abajo, toca algún farol de la primera fila y vuelve a bajar.'],
           explica: 'Con el método de «perseguir las luces» hacia abajo, todo depende de qué tocas en la primera fila.'
         },
         {
           tipo: 'nonograma', titulo: 'Dibujo bajo el hielo',
           dibujo: ['...##...', '..####..', '..#..#..', '..####..', '...##...', '..####..', '..####..', '.######.'],
-          texto: 'Mismas normas que en el Bosque Flotante, en grande.',
+          texto: 'Los números de cada fila y columna dicen cuántas casillas seguidas hay que pintar. Por ejemplo, «2 1» son dos seguidas, un hueco de una o más casillas y otra suelta.',
           pistas: ['Empieza por la fila de abajo y las columnas con números más altos.', 'El dibujo es simétrico.'],
           explica: 'Un faro, claro.'
         }
@@ -360,19 +360,19 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'senales', titulo: 'El código de banderas', largo: 4, intentos: 8,
-          texto: 'Adivina las cuatro banderas y su orden. No se repite ninguna. Tras cada intento sabrás cuántas están en su sitio y cuántas están pero en otro.',
+          texto: 'Hay un código secreto de cuatro banderas distintas, en un orden concreto. Tienes ocho intentos para adivinarlo.\n\nTras cada intento sabrás cuántas banderas has acertado en su sitio y cuántas forman parte del código, pero van en otro sitio.',
           pistas: ['Usa los primeros intentos para saber qué banderas están, sin preocuparte del orden.', 'Antes de cada intento, comprueba que cuadra con todas las respuestas anteriores.'],
           explica: 'Lo más eficaz es probar solo combinaciones que serían posibles según todas las respuestas anteriores.'
         },
         {
           tipo: 'jarras', titulo: 'Reparto sin medidas', capacidades: [12, 8, 5], inicio: [12, 0, 0], meta: [6, 6, 0], fuente: false,
-          texto: 'La jarra de 12 litros está llena. Con otra de 8 y otra de 5, y sin tirar nada, deja 6 litros en cada una de las dos grandes.',
+          texto: 'Tienes tres jarras, de 12, 8 y 5 litros. La de 12 está llena y las otras, vacías. Al pasar agua de una a otra, se para cuando la primera se vacía o la segunda se llena.\n\nDeja 6 litros en la de 12 y 6 en la de 8.',
           pistas: ['Empieza llenando la de 8, y de ella la de 5.', 'Devuelve siempre la de 5 a la grande y guarda lo que quede en la de 8.'],
           explica: 'Una manera, en litros: 12-0-0, 4-8-0, 4-3-5, 9-3-0, 9-0-3, 1-8-3, 1-6-5, 6-6-0. Siete trasvases.'
         },
         {
           tipo: 'tabla', titulo: 'Cuatro faros, cuatro fareros', columnas: 4,
-          texto: 'Descubre el color, el farero y el animal de cada faro, de izquierda a derecha.',
+          texto: 'Hay cuatro faros en fila. Cada uno tiene un color, un farero y un animal, y nada se repite. Descubre qué va en cada faro, de izquierda a derecha.',
           filas: [
             { nombre: 'Color', valores: ['Azul', 'Blanco', 'Rojo', 'Verde'], solucion: ['Verde', 'Blanco', 'Rojo', 'Azul'] },
             { nombre: 'Farero', valores: ['Iván', 'Nuria', 'Olga', 'Telmo'], solucion: ['Nuria', 'Telmo', 'Olga', 'Iván'] },
@@ -384,13 +384,13 @@ const NIVELES = (() => {
         },
         {
           tipo: 'balanza', titulo: 'Doce monedas', n: 12, pesadas: 3, desconocido: true,
-          texto: 'De doce monedas, una es falsa, y no sabes si pesa más o menos. Averigua cuál es y qué le pasa con tres pesadas.',
+          texto: 'De estas doce monedas, una es falsa y no pesa lo mismo que las demás, pero no sabes si pesa más o menos.\n\nCon solo tres pesadas, averigua cuál es y si pesa más o menos.',
           pistas: ['Empieza con cuatro contra cuatro.', 'Si se desequilibra, en la segunda pesada cambia alguna moneda de plato y mete alguna que ya sepas buena.', 'Con 1 2 3 4 a la izquierda y 5 6 7 8 a la derecha desequilibradas, prueba 1 2 5 contra 3 4 6.'],
           explica: 'Cada pesada tiene tres resultados, así que tres pesadas distinguen hasta 27 casos. Aquí hay 24: hay que repartirlos bien cada vez.'
         },
         {
           tipo: 'respuesta', titulo: 'La última puerta', modo: 'num', valor: ['4718'],
-          texto: 'Cada letra es una cifra distinta y ninguna palabra empieza por cero. ¿Qué número es OLAS?', suma: ['SOL', 'ISLA', 'OLAS'],
+          texto: 'Es una suma en la que cada letra esconde una cifra. La misma letra vale siempre lo mismo, letras distintas valen distinto y ninguna palabra empieza por cero.\n\n¿Qué número es OLAS?', suma: ['SOL', 'ISLA', 'OLAS'],
           pistas: ['O es justo una más que I. Eso obliga a que haya acarreo.', 'La A vale 1.', 'La L vale 7.'],
           explica: 'SOL es 847 e ISLA es 3871. 847 + 3871 = 4718, que es OLAS. Has encendido el Gran Faro.'
         }
@@ -402,7 +402,7 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'puentes', titulo: 'Islotes comunicados',
-          texto: 'Une los islotes con puentes. Cada número dice cuántos puentes salen de ahí. Entre dos islotes caben dos como mucho, no se pueden cruzar y al final todos deben quedar comunicados.',
+          texto: 'Une los islotes con puentes.\n\n- Cada número dice cuántos puentes salen de ese islote.\n- Entre dos islotes puede haber uno o dos puentes.\n- Los puentes van rectos y no se cruzan.\n- Al final se tiene que poder ir de cualquier islote a todos los demás.',
           islas: [[2, 2, 7], [0, 2, 5], [2, 4, 4], [0, 0, 2], [0, 4, 2], [4, 4, 4], [4, 2, 3], [2, 0, 3]],
           pistas: ['El islote del centro necesita 7 y solo tiene cuatro vecinos: casi todos sus puentes son dobles.', 'El 4 de la esquina de abajo a la derecha solo tiene dos vecinos: dobles con los dos.'],
           explica: 'Se empieza por los islotes que casi no tienen elección: un 4 con dos vecinos o un 7 con cuatro.'
@@ -434,7 +434,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'atasco', titulo: 'El gran embotellamiento',
-          texto: 'El atasco más largo hasta ahora. Saca el barco rojo.',
+          texto: 'Saca el barco rojo por la salida de la derecha. Cada barco solo se mueve hacia delante o hacia atrás: arrástralos. Es el atasco más largo hasta ahora.',
           tablero: 'CC...G..EEEGAAIK.G..IK..J.FFBBJDDDHH', minimo: 19,
           pistas: ['Empieza por los barcos de abajo: los horizontales tienen que apartarse hacia la izquierda.', 'El barco vertical largo de la derecha tiene que acabar abajo del todo.'],
           explica: 'Cuando un atasco es tan largo, ayuda fijarse metas pequeñas: primero liberar una fila, luego una columna.'
@@ -447,27 +447,27 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'espejos', titulo: 'La luz que dobla', entrada: 3, espejos: 4,
-          texto: 'Coloca cuatro espejos para que la luz del faro pase por todos los barcos. La luz atraviesa los barcos, pero las rocas la paran.',
+          texto: 'Coloca cuatro espejos para que la luz del faro pase por todos los barcos.\n\nLa luz sale del faro en línea recta y cambia de dirección en cada espejo. Atraviesa los barcos, pero las rocas la paran.',
           tablero: ['#....', '...B.', '.B.#B', '..#..', '.B...'], sol: '6/ 9\\ 16/ 24/',
           pistas: ['El primer espejo va en la fila del faro, en la segunda casilla, y manda la luz hacia arriba.', 'Desde ahí la luz da una vuelta: arriba, derecha, abajo e izquierda.'],
           explica: 'La luz sube, va a la derecha, baja y vuelve por la última fila: cuatro giros y cuatro espejos.'
         },
         {
           tipo: 'respuesta', titulo: 'El reloj del espejo', modo: 'txt', valor: ['7:25', '7 25', '07:25', '0725', '19:25', '1925', '7,25'], ejemplo: 'Ejemplo: 3:40', grafico: FIG.reloj(4, 35),
-          texto: 'Así se ve un reloj de pared reflejado en un espejo. ¿Qué hora es de verdad?',
+          texto: 'Estás viendo un reloj de pared reflejado en un espejo. ¿Qué hora marca el reloj de verdad?',
           pistas: ['El espejo cambia la derecha por la izquierda, pero no lo de arriba por lo de abajo.', 'La aguja larga parece estar en las 7; en realidad está en las 5.'],
           explica: 'Reflejado marca las 4:35. La hora real y la reflejada siempre suman 12: 12:00 menos 4:35 son las 7:25.'
         },
         {
           tipo: 'escollos', titulo: 'Escollos bajo el agua', escollos: 8,
-          texto: 'Cada número dice cuántos escollos hay en las ocho casillas que lo rodean. Marca los ocho. En las casillas con número no hay ninguno.',
+          texto: 'Hay ocho escollos (rocas bajo el agua) escondidos. Encuéntralos.\n\nCada número dice cuántos escollos hay en las casillas que lo tocan, también en diagonal. En las casillas con número nunca hay escollo.',
           tablero: ['0.....', '.2...0', '.12.2.', '..0...', '..13..', '.0...3'],
           pistas: ['Alrededor de un 0 todo es agua libre: márcala primero.', 'El 3 de la esquina de abajo a la derecha solo tiene tres vecinas.'],
           explica: 'Los ceros y las esquinas dan las primeras certezas, y cada una de ellas abre la siguiente.'
         },
         {
           tipo: 'opcion', titulo: 'El dibujo imposible', figuras: true,
-          texto: 'Tres de estos dibujos se pueden hacer sin levantar el lápiz ni repetir línea. ¿Cuál es imposible?',
+          texto: 'Tres de estos dibujos se pueden trazar de una vez, sin levantar el lápiz ni pasar dos veces por la misma línea. Uno no. ¿Cuál es el imposible?',
           opciones: [
             FIG.red([[15, 15], [85, 15], [85, 85], [15, 85], [50, 50]], [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4], [2, 4], [3, 4]]),
             FIG.red([[18, 88], [82, 88], [82, 40], [18, 40], [50, 12]], [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3], [3, 4], [4, 2]]),
@@ -480,7 +480,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'ordenar', titulo: 'Las guardias de la noche',
-          texto: 'Seis fareros se reparten la noche. Ponlos en el orden en que hacen guardia.',
+          texto: 'Seis fareros se reparten la noche: hacen guardia uno detrás de otro. Ponlos en orden siguiendo las pistas.',
           extremos: ['Primera guardia', 'Última'], dibujo: 'farero',
           items: [
             { id: 'G', nombre: 'Gael', color: '#e8412f' }, { id: 'H', nombre: 'Hugo', color: '#2f6fde' }, { id: 'I', nombre: 'Inés', color: '#ffc93c' },
@@ -493,7 +493,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'memoria', titulo: 'Reflejos en la bahía', desde: 5, hasta: 8,
-          texto: 'Las boyas vuelven, con secuencias más largas. Repite cada una.',
+          texto: 'Mira el orden en que se encienden las boyas y repítelo. Cada ronda añade una señal, y esta vez empiezas con cinco.',
           pistas: ['Parte la secuencia en grupos de tres y ponles ritmo, como a un número de teléfono.'],
           explica: 'La memoria inmediata guarda unos siete elementos. Al agruparlos caben más.'
         }
@@ -512,7 +512,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'opcion', titulo: 'Las esferas', figuras: true, grafico: FIG.matriz([2, 3, 5, 4, 6, 10, 6, 9, null].map(h => h && FIG.esfera(h))),
-          texto: '¿Qué esfera completa el cuadro?',
+          texto: 'Todas las filas siguen la misma norma: la tercera esfera sale de las dos primeras. ¿Qué esfera falta?',
           opciones: [3, 12, 9, 5, 1, 6].map(h => FIG.svg(FIG.esfera(h))), correcta: 0,
           nombres: ['Aguja a las 3', 'Aguja a las 12', 'Aguja a las 9', 'Aguja a las 5', 'Aguja a la 1', 'Aguja a las 6'],
           pistas: ['Escribe la hora que marca cada esfera y mira las filas.', 'La tercera es la suma de las otras dos. ¿Y qué hace un reloj al pasar de las 12?'],
@@ -521,13 +521,13 @@ const NIVELES = (() => {
         {
           tipo: 'nonograma', titulo: 'El grabado de la tapa',
           dibujo: ['....##....', '...#..#...', '....##....', '..######..', '....##....', '#...##...#', '##..##..##', '.##.##.##.', '..######..', '....##....'],
-          texto: 'Diez por diez. Los números dicen cuántas casillas seguidas van pintadas en cada fila y columna.',
+          texto: 'Los números de cada fila y columna dicen cuántas casillas seguidas hay que pintar. Por ejemplo, «2 1» son dos seguidas, un hueco de una o más casillas y otra suelta.',
           pistas: ['El dibujo es simétrico: lo que deduzcas a un lado vale para el otro.', 'En las filas con «2 2 2» o con un 6 hay casillas centrales seguras.'],
           explica: 'Era un ancla. La simetría permite trabajar solo la mitad.'
         },
         {
           tipo: 'respuesta', titulo: 'Agujas que se encuentran', modo: 'num', valor: ['22'], unidad: 'veces',
-          texto: '¿Cuántas veces al día, en 24 horas, coinciden exactamente una encima de la otra la aguja de las horas y la de los minutos?',
+          texto: 'En un reloj de agujas, la larga alcanza a la corta de vez en cuando y quedan una justo encima de la otra.\n\n¿Cuántas veces pasa eso en un día entero, de 24 horas?',
           pistas: ['No son 24. ¿Qué pasa entre las 11 y la 1?', 'Entre las 11 y la 1 solo coinciden una vez: a las 12 en punto.'],
           explica: 'Cada 12 horas coinciden 11 veces, porque entre las 11 y la 1 solo hay un encuentro. En un día, 22.'
         },
@@ -552,7 +552,7 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'laberinto', titulo: 'Laberinto en la niebla', niebla: true,
-          texto: 'Solo ves lo que tienes cerca. Encuentra el faro.',
+          texto: 'Lleva el barco hasta el faro. La niebla solo te deja ver lo que tienes cerca; lo que descubras ya no se vuelve a tapar.',
           plano: ['#################', '#S......#.....#.#', '###.###.#.#.#.#.#', '#...#.#.#...#...#', '#####.#.###.###.#', '#.......#...#...#', '#.#######.###.###', '#...#.....#.#...#', '###.#.#####.###.#', '#...#.#.....#...#', '#.#.#.#.#.###.###', '#...#.#.#.....#.#', '#.###.#.#######.#', '#.#...#.#.......#', '#.#.###.###.#.#.#', '#...#.........#M#', '#################'],
           pistas: ['La niebla que despejas ya no vuelve: explora sin miedo.', 'El faro está en la esquina de abajo a la derecha.'],
           explica: 'Seguir siempre la misma pared ayuda a no dar vueltas, aunque no siempre lleva por el camino más corto.'
@@ -565,14 +565,14 @@ const NIVELES = (() => {
         },
         {
           tipo: 'escollos', titulo: 'Campo de escollos', escollos: 14,
-          texto: 'Más mar y menos números. Marca los catorce escollos.',
+          texto: 'Hay catorce escollos (rocas bajo el agua) escondidos. Encuéntralos.\n\nCada número dice cuántos escollos hay en las casillas que lo tocan, también en diagonal. En las casillas con número nunca hay escollo.',
           tablero: ['1...02..', '...22..2', '1....3..', '..3...2.', '3.......', '3.2..00.', '.3....0.', '..2..0..'],
           pistas: ['Empieza por los ceros: alrededor de ellos se despeja mucha agua.', 'El 3 de la quinta fila y el de la sexta comparten dos vecinas: compáralos.'],
           explica: 'Cuando un número suelto no basta, se comparan dos vecinos: lo que uno exige limita al otro.'
         },
         {
           tipo: 'opcion', titulo: 'Los cuatro pulpos',
-          texto: 'Los pulpos de esta fosa tienen seis, siete u ocho brazos. Los de siete siempre mienten; los de seis y los de ocho siempre dicen la verdad. Se juntan cuatro y hablan del total de brazos que suman entre todos. ¿Quién dice la verdad?',
+          texto: 'En esta fosa hay pulpos de seis, siete y ocho brazos.\n\n- Los de siete brazos siempre mienten.\n- Los de seis y los de ocho siempre dicen la verdad.\n\nSe juntan cuatro pulpos y cada uno dice cuántos brazos suman entre los cuatro. ¿Quién dice la verdad?',
           carteles: [['Pulpo azul', 'Entre todos sumamos 28.'], ['Pulpo verde', 'Entre todos sumamos 27.'], ['Pulpo amarillo', 'Entre todos sumamos 26.'], ['Pulpo rojo', 'Entre todos sumamos 25.']],
           opciones: ['El azul', 'El verde', 'El amarillo', 'El rojo', 'Ninguno'], correcta: 1, fijo: true,
           pistas: ['Los cuatro dicen cosas distintas: como mucho uno acierta.', 'Si mintieran todos, tendrían siete brazos cada uno. ¿Cuánto sumarían?'],
@@ -580,14 +580,14 @@ const NIVELES = (() => {
         },
         {
           tipo: 'puentes', titulo: 'Quince islotes',
-          texto: 'Mismas normas que en el Istmo, con quince islotes. Todos deben quedar comunicados.',
+          texto: 'Une los quince islotes con puentes.\n\n- Cada número dice cuántos puentes salen de ese islote.\n- Entre dos islotes puede haber uno o dos puentes.\n- Los puentes van rectos y no se cruzan.\n- Al final se tiene que poder ir de cualquier islote a todos los demás.',
           islas: [[4, 2, 5], [6, 2, 3], [2, 2, 5], [0, 2, 6], [2, 4, 6], [4, 4, 5], [6, 6, 3], [2, 6, 5], [4, 0, 6], [2, 0, 4], [0, 0, 4], [0, 4, 5], [0, 6, 4], [4, 6, 6], [6, 0, 3]],
           pistas: ['Un 4 en una esquina lleva dobles hacia sus dos vecinos. Hay dos así.', 'Un 6 con tres vecinos lleva dobles hacia los tres.'],
           explica: 'Esquinas y bordes dan los primeros puentes seguros, y cada puente colocado resta opciones a los demás.'
         },
         {
           tipo: 'respuesta', titulo: 'La voz del fondo', modo: 'txt', valor: ['FAROL'],
-          texto: 'En este mensaje, NCU significa MAR. Usa el abecedario sin la Ñ. ¿Qué palabra se esconde aquí?', serie: ['G', 'C', 'U', 'S', 'Q'],
+          texto: 'Este mensaje está en clave. Con esa misma clave, MAR se escribe NCU. El abecedario que se usa no tiene la Ñ.\n\n¿Qué palabra se esconde aquí?', serie: ['G', 'C', 'U', 'S', 'Q'],
           pistas: ['Esta vez no todas las letras avanzan lo mismo.', 'De M a N hay un paso; de A a C, dos; de R a U, tres.'],
           explica: 'La primera letra avanza un puesto, la segunda dos, la tercera tres… Al deshacerlo, GCUSQ es FAROL.'
         }
@@ -600,21 +600,21 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'espejos', titulo: 'Cinco reflejos', entrada: 1, espejos: 5,
-          texto: 'Cinco barcos y cinco espejos. La luz tiene que pasar por todos los barcos.',
+          texto: 'Coloca cinco espejos para que la luz del faro pase por los cinco barcos.\n\nLa luz sale del faro en línea recta y cambia de dirección en cada espejo. Atraviesa los barcos, pero las rocas la paran.',
           tablero: ['..##..', '..B...', '......', '.B....', '#.B.B.', '##B...'], sol: '11\\ 13/ 14\\ 25\\ 29/',
           pistas: ['El primer espejo va en la fila del faro, en la última casilla, y manda la luz hacia abajo.', 'La luz puede cruzarse con su propio camino.', 'Hay dos espejos juntos en la tercera fila.'],
           explica: 'La luz baja por la derecha, vuelve por la quinta fila, sube y cae otra vez por la tercera columna hasta el último barco.'
         },
         {
           tipo: 'tabla', titulo: 'Los cuatro últimos fareros', columnas: 4,
-          texto: 'Descubre el color, el farero, el animal y el aviso de cada faro, de izquierda a derecha. Ninguna pista te da un dato directo.',
+          texto: 'Hay cuatro faros en fila. Cada uno tiene un color, un farero, un animal y una forma de avisar a los barcos, y nada se repite. Descubre qué va en cada faro, de izquierda a derecha.',
           filas: [
             { nombre: 'Color', valores: ['Azul', 'Blanco', 'Rojo', 'Verde'], solucion: ['Rojo', 'Verde', 'Azul', 'Blanco'] },
             { nombre: 'Farero', valores: ['Abel', 'Berta', 'Ciro', 'Dora'], solucion: ['Dora', 'Abel', 'Ciro', 'Berta'] },
             { nombre: 'Animal', valores: ['Búho', 'Foca', 'Gaviota', 'Zorro'], solucion: ['Gaviota', 'Zorro', 'Búho', 'Foca'] },
             { nombre: 'Aviso', valores: ['Bengala', 'Bocina', 'Espejo', 'Sirena'], solucion: ['Espejo', 'Bengala', 'Bocina', 'Sirena'] }
           ],
-          claves: ['El faro rojo está justo a la izquierda del verde.', 'El faro de la bocina está justo a la izquierda del de Berta.', 'El faro de la bengala y el del espejo son vecinos.', 'El zorro vive en un faro vecino del rojo.', 'Entre el faro de Abel y el de la sirena hay exactamente un faro.', 'Entre el faro del búho y el del espejo hay exactamente un faro.', 'El faro de la bocina está justo a la izquierda del de la foca.', 'Dora no tiene el búho.', 'Abel vive justo a la izquierda del faro azul.'],
+          claves: ['El faro rojo está justo a la izquierda del verde.', 'El faro de la bocina está justo a la izquierda del de Berta.', 'El faro de la bengala y el del espejo son vecinos.', 'El zorro vive en un faro vecino del rojo.', 'Entre el faro de Abel y el de la sirena hay exactamente un faro en medio.', 'Entre el faro del búho y el del espejo hay exactamente un faro en medio.', 'El faro de la bocina está justo a la izquierda del de la foca.', 'Dora no tiene el búho.', 'Abel vive justo a la izquierda del faro azul.'],
           pistas: ['Berta y la foca están en el mismo faro: el que sigue al de la bocina.', 'La bocina está en el tercer faro.', 'La sirena está en el cuarto, así que Abel vive en el segundo.'],
           explica: 'La bocina va justo antes de Berta y su foca. Al probar su sitio, solo el tercero deja encajar a la sirena, a Abel y a la pareja de bengala y espejo.'
         },
@@ -627,21 +627,21 @@ const NIVELES = (() => {
         },
         {
           tipo: 'encaja', titulo: 'El mosaico del firmamento', gira: true,
-          texto: 'Siete piezas y un hueco prohibido. Esta vez puedes, y debes, girarlas.',
+          texto: 'Llena el tablero con las siete piezas, sin dejar huecos. En la casilla oscura no va nada. Toca una pieza para girarla.',
           dibujo: ['aaaabb', 'cccabd', 'eecadd', 'eecfdd', 'eeff#d', 'gggfff'],
           pistas: ['Empieza por las casillas que rodean el hueco oscuro.', 'La pieza rectangular de seis casillas va de pie, pegada al borde izquierdo.', 'La pieza recta de tres va tumbada en la esquina de abajo a la izquierda.'],
           explica: 'Con giros hay muchas más posibilidades, así que conviene colocar antes las piezas grandes y dejar para el final las pequeñas.'
         },
         {
           tipo: 'sudoku', titulo: 'Sudoku de nueve', n: 9, alto: 3, ancho: 3,
-          texto: 'El clásico completo: del 1 al 9 sin repetir en ninguna fila, columna ni bloque.',
+          texto: 'Rellena los huecos con números del 1 al 9. No se puede repetir ninguno en la misma fila, en la misma columna ni en el mismo bloque de 3 × 3.',
           inicio: '078000000090720100400300097900200805002106400503009002120005006009072080000000920', solucion: '278591643396724158415368297941237865782156439563849712124985376639472581857613924',
           pistas: ['Coge un número que ya salga mucho y busca en qué bloques falta.', 'Se puede resolver entero sin probar al azar: siempre hay una casilla segura.'],
           explica: 'Todo sudoku bien hecho tiene una sola solución, y a este se llega con lógica, sin adivinar.'
         },
         {
           tipo: 'respuesta', titulo: 'La última suma', modo: 'num', valor: ['10760'],
-          texto: 'Cada letra es una cifra distinta y ninguna palabra empieza por cero. ¿Qué número es OESTE?', suma: ['LUNA', 'OLAS', 'OESTE'],
+          texto: 'Es una suma en la que cada letra esconde una cifra. La misma letra vale siempre lo mismo, letras distintas valen distinto y ninguna palabra empieza por cero.\n\n¿Qué número es OESTE?', suma: ['LUNA', 'OLAS', 'OESTE'],
           pistas: ['La suma tiene una cifra más: la O solo puede valer 1.', 'La E vale 0.', 'La L vale 8 y la S vale 7.'],
           explica: 'LUNA es 8923 y OLAS es 1837. 8923 + 1837 = 10760, que es OESTE. Allí se pone el sol, y allí has encendido la última luz.'
         }
