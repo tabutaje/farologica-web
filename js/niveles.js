@@ -321,9 +321,9 @@ const NIVELES = (() => {
         },
         {
           tipo: 'respuesta', titulo: 'Las tres hijas', modo: 'num', valor: ['9'], unidad: 'años',
-          texto: '—El producto de las edades de mis tres hijas es 36, y la suma es el número de esa casa. —Me falta un dato —responde el visitante, que ve el número. —Es verdad: la mayor toca el piano. ¿Cuántos años tiene la mayor?',
-          pistas: ['Escribe todas las ternas que multiplicadas dan 36, con su suma.', 'Si al visitante le falta un dato es porque dos ternas dan la misma suma.'],
-          explica: 'Solo se repite la suma 13: 9, 2, 2 y 6, 6, 1. Como hay una única hija mayor, es la primera: tiene 9.'
+          texto: 'Una farera tiene tres hijas. Un marinero quiere adivinar sus edades, en años enteros, y ella le da dos datos:\n\n1. Si multiplicas las tres edades, el resultado es 36.\n2. Si las sumas, el resultado es el número de mi casa.\n\nEl marinero mira el número de la casa, hace cuentas y dice: «Con eso no me basta, aún hay dos posibilidades».\n\nElla añade: «Solo una de mis hijas es la mayor». Y entonces él lo averigua.\n\nTú no ves el número de la casa, pero puedes deducirlo. ¿Cuántos años tiene la mayor?',
+          pistas: ['Busca grupos de tres números que multiplicados den 36, como 1, 4 y 9 o 2, 3 y 6. Suma cada grupo.', 'El marinero ve la suma y aun así duda. Eso solo pasa si dos grupos distintos suman lo mismo. ¿Cuáles son?', 'Los dos grupos que suman 13 son 1, 6, 6 y 2, 2, 9. ¿En cuál hay una sola hija mayor?'],
+          explica: 'Solo dos grupos suman lo mismo: 1 + 6 + 6 = 13 y 2 + 2 + 9 = 13. Por eso dudaba el marinero. En el primero habría dos mayores de 6 años, así que es el segundo: la mayor tiene 9.'
         },
         {
           tipo: 'ordenar', titulo: 'Los seis muelles',

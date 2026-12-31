@@ -62,7 +62,7 @@ h2:focus{outline:0}
 #nivel-pasos{display:flex;justify-content:center;gap:7px;margin-top:6px}#nivel-pasos i{width:13px;height:13px;border-radius:50%;background:#03262e}#nivel-pasos .on{background:var(--sol)}#nivel-pasos .ahora{background:#fff}
 #prueba{width:min(100% - 24px,680px);margin:18px auto 40px;padding:clamp(20px,4vw,34px) clamp(14px,4vw,34px);background:var(--espuma);border-radius:28px;box-shadow:0 9px 0 #04303a;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 #prueba>h2{font-size:clamp(28px,7vw,36px);color:var(--hondo)}
-#prueba-texto{font-size:18px}.grande #prueba-texto,.grande .claves,.grande #pistas,.grande #hecho p{font-size:22px}
+#prueba-texto{font-size:18px;white-space:pre-line}.grande #prueba-texto,.grande .claves,.grande #pistas,.grande #hecho p{font-size:22px}
 #tablero{display:grid;gap:16px;justify-items:center;grid-template-columns:minmax(0,1fr)}
 #aviso{min-height:0;font-weight:800;text-align:center;border-radius:14px}#aviso.malo,#aviso.info{padding:10px 14px}#aviso.malo{background:#ffdcd5;color:#7d1a10}#aviso.info{background:#d3efeb;color:var(--hondo)}
 #pistas:empty{display:none}#pistas{list-style:none;margin:0;padding:0;display:grid;gap:8px}#pistas li{background:#fff0b8;padding:12px 16px;border-radius:14px}
