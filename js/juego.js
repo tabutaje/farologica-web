@@ -20,6 +20,8 @@
   const tiempo = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   const op = datos.opciones;
 
+  const quieto = () => !op.movimiento || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function aplicaOpciones() {
     document.documentElement.classList.toggle('quieto', !op.movimiento);
     document.documentElement.classList.toggle('grande', op.grande);
@@ -146,21 +148,27 @@
     return hasta;
   }
   const ponBarco = (x, y) => $('mi-barco').setAttribute('transform', `translate(${x} ${y})`);
-  const centra = (i, suave) => scrollTo({ top: plano.p[i].y - innerHeight * .55, behavior: suave && op.movimiento ? 'smooth' : 'auto' });
+  const centra = y => scrollTo({ top: y - innerHeight * .55, behavior: 'instant' });
 
-  function entraMapa(desde) {
+  /* en: isla donde se coloca la vista. viaja: el barco sale de ella hacia la siguiente, y la vista lo acompaña */
+  let sinSeguir = false;
+  ['pointerdown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, () => { sinSeguir = true; }, { passive: true }));
+  function entraMapa(en, viaja) {
     muestra('mapa');
     if (op.mar) SONIDO.mar(true);
-    const viaja = desde !== undefined, hasta = pintaMapa(viaja ? desde : undefined);
-    centra(viaja ? desde : hasta);
+    const hasta = pintaMapa(viaja ? en : undefined), desde = en ?? hasta;
+    centra(plano.p[desde].y);
     if (!viaja || desde === hasta) return;
-    const ruta = $('ruta-' + desde);
-    if (!ruta || !op.movimiento) { ponBarco(plano.p[hasta].px, plano.p[hasta].py); return centra(hasta); }
-    const L = ruta.getTotalLength(), t0 = performance.now() + 500; centra(hasta, true);
+    const ruta = $('ruta-' + desde), este = plano;
+    const llega = () => { $('mapa-mar').querySelector(`.isla[data-i="${hasta}"]`).classList.add('llega'); };
+    if (!ruta || quieto()) { ponBarco(plano.p[hasta].px, plano.p[hasta].py); centra((plano.p[desde].y + plano.p[hasta].y) / 2); return llega(); }
+    /* Una pausa para ver el faro recién encendido, y a navegar */
+    const L = ruta.getTotalLength(), t0 = performance.now() + 1100, y0 = plano.p[desde].y, y1 = plano.p[hasta].y; sinSeguir = false;
     const paso = t => {
-      const b = $('mi-barco'); if (!b || !ruta.isConnected) return;
-      const k = Math.max(0, Math.min(1, (t - t0) / 1700)), q = ruta.getPointAtLength(L * (k * k * (3 - 2 * k)));
-      ponBarco(q.x, q.y); if (k < 1) requestAnimationFrame(paso); else SONIDO.suena('agua');
+      if (plano !== este || actual !== 'mapa') return;
+      const k = Math.max(0, Math.min(1, (t - t0) / 2400)), e = k * k * (3 - 2 * k), q = ruta.getPointAtLength(L * e);
+      ponBarco(q.x, q.y); if (!sinSeguir && k) centra(y0 + (y1 - y0) * e);
+      if (k < 1) requestAnimationFrame(paso); else { SONIDO.suena('agua'); llega(); }
     };
     requestAnimationFrame(paso);
   }
@@ -253,7 +261,7 @@
     p.niveles[n.id] = { estrellas: Math.max(e, r?.estrellas || 0), tiempo: Math.min(c.seg, r?.tiempo ?? Infinity) };
     p.curso = null; guarda(); SONIDO.suena('nivel');
     const ultimo = i === NIVELES.length - 1, primera = !r;
-    const alMapa = () => entraMapa(primera && !ultimo ? i : undefined);
+    const alMapa = () => entraMapa(i, primera && !ultimo);
     abre(n.final || '¡Faro encendido!', [
       crea('div', { className: 'retrato', html: DIBUJOS.miniIsla(n, 'hecho') }),
       crea('div', { className: 'premio grande-p', html: DIBUJOS.estrellas(e) }),
@@ -272,13 +280,12 @@
   $('nivel-salir').onclick = () => {
     const c = partida().curso, n = NIVELES[nv];
     if (resuelta) { if (c.prueba === n.pruebas.length - 1) return acabaNivel(); c.prueba++; }
-    turno++; guarda(); entraMapa();
+    turno++; guarda(); entraMapa(nv);
   };
   $('mapa-menu').onclick = menu; $('mapa-opciones').onclick = opciones;
 
   /* ---------- Arranque ---------- */
   $('escena').innerHTML = DIBUJOS.portada;
   aplicaOpciones();
-  const quieto = !op.movimiento || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(menu, quieto ? 300 : 2300);
+  setTimeout(menu, quieto() ? 300 : 2300);
 }

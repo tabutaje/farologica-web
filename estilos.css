@@ -54,6 +54,7 @@ h2:focus{outline:0}
 .isla{cursor:pointer;outline-offset:-6px}.chapa{fill:var(--coral);stroke:#fff;stroke-width:3}.cerrado .chapa{fill:#0b6470;stroke:#7fbcc0}
 .num{font:400 19px var(--titulo);fill:#fff}.candado{fill:#cfeceb;stroke:#cfeceb;stroke-width:2.4}.isla .candado{fill-rule:evenodd;fill:none}
 .nom{font:800 16px var(--texto);fill:#fff;paint-order:stroke;stroke:#0a5663;stroke-width:4px;stroke-linejoin:round}
+.llega .chapa{transform-box:fill-box;transform-origin:center;animation:late .55s ease-in-out 4}@keyframes late{50%{transform:scale(1.45);fill:var(--sol)}}
 .niebla{fill:#d9f5ef}.niebla text{font:800 16px var(--texto);fill:var(--hondo)}
 .mi-barco{pointer-events:none}.mecer{animation:mece 3s ease-in-out infinite}@keyframes mece{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(2px)}}
 

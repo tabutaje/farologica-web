@@ -4,6 +4,9 @@ if (window.top === window && location.protocol.startsWith('http')) {
   /* Pide al navegador que no borre las partidas si le falta espacio */
   if (matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
 
+  /* Sin esto, el navegador devuelve el mapa arriba del todo al volver de un nivel */
+  history.scrollRestoration = 'manual';
+
   /* Atrás: del nivel al mapa, del mapa al menú y del menú fuera */
   const $ = id => document.getElementById(id), dlg = $('dialogo');
   const hondura = () => !$('nivel').hidden ? 2 : !$('mapa').hidden ? 1 : 0;

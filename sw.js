@@ -1,6 +1,6 @@
 /* Guarda el juego en el móvil para abrirlo sin conexión.
    publicar.mjs rellena la versión y la lista de archivos en la copia publicada. */
-const VERSION = '277bf5e6b8', ARCHIVOS = ["./","estilos.css","manifest.webmanifest","js/app.js","js/dibujos.js","js/figuras.js","js/juego.js","js/niveles.js","js/pruebas-mar.js","js/pruebas.js","js/sonido.js","fuentes/lilita-one.woff2","fuentes/nunito.woff2","iconos/icono-180.png","iconos/icono-192.png","iconos/icono-512.png"];
+const VERSION = 'd51f00c15b', ARCHIVOS = ["./","estilos.css","manifest.webmanifest","js/app.js","js/dibujos.js","js/figuras.js","js/juego.js","js/niveles.js","js/pruebas-mar.js","js/pruebas.js","js/sonido.js","fuentes/lilita-one.woff2","fuentes/nunito.woff2","iconos/icono-180.png","iconos/icono-192.png","iconos/icono-512.png"];
 /* La dirección se comparte con otras apps: solo se tocan las cachés propias. */
 const PREFIJO = 'farologica-', CACHE = PREFIJO + VERSION;
 
