@@ -55,13 +55,17 @@ PRUEBAS.puentes = (caja, d, api) => {
   function pinta() {
     E.forEach(e => {
       const des = e.n === 2 ? [-6, 6] : e.n ? [0] : [];
-      e.g.querySelector('.tablas').innerHTML = des.map(s => { const [u, v] = e.h ? [0, s] : [s, 0]; return `<path d="M${X(e.a) + u} ${Y(e.a) + v}L${X(e.b) + u} ${Y(e.b) + v}"/>`; }).join('');
+      e.g.querySelector('.tablas').innerHTML = des.map(s => { const [u, v] = e.h ? [0, s] : [s, 0]; return `<rect x="${X(e.a) + u - (e.h ? 0 : 3.5)}" y="${Y(e.a) + v - (e.h ? 3.5 : 0)}" width="${e.h ? X(e.b) - X(e.a) : 7}" height="${e.h ? 7 : Y(e.b) - Y(e.a)}"/>`; }).join('');
       e.g.setAttribute('aria-label', `Entre el islote ${e.a + 1} y el ${e.b + 1}: ${e.n} puentes`);
     });
     nodos.forEach((g, i) => { const n = grado(i); g.classList.toggle('ok', n === I[i][2]); g.classList.toggle('pasa', n > I[i][2]); g.classList.toggle('sel', sel === i); });
     estado.textContent = `Islotes completos: ${I.filter((t, i) => grado(i) === t[2]).length} de ${I.length}`;
+    if (!svg.isConnected) return;
+    /* En iPhone los puentes nuevos podían quedarse a medio pintar: se vuelve a colocar el dibujo entero */
+    const foco = svg.querySelector('.union:focus-visible');
+    svg.parentNode.insertBefore(svg, svg.nextSibling); if (foco) foco.focus({ preventScroll: true });
   }
-  pinta(); caja.append(svg, estado, crea('p', { className: 'nota' }, 'Toca el espacio entre dos islotes: un puente, dos o ninguno.'));
+  pinta(); caja.append(svg, estado, crea('p', { className: 'nota' }, 'Un toque: un puente. Dos toques: dos puentes. Tres: los quitas.'));
 };
 /* Parejas de islotes que se ven en línea recta */
 PRUEBAS.puentes.uniones = I => I.flatMap(([x, y], i) => {

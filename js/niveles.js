@@ -403,7 +403,7 @@ const NIVELES = (() => {
       pruebas: [
         {
           tipo: 'puentes', titulo: 'Islotes comunicados',
-          texto: 'Une los islotes con puentes.\n\n- El número de cada islote dice cuántos puentes salen de él.\n- Entre dos islotes puedes poner un puente o dos.\n- Los puentes van rectos y no se cruzan.\n- Al acabar, tienes que poder ir andando de un islote a cualquier otro.',
+          texto: 'Une los islotes con puentes.\n\nPara poner un puente, toca la línea de puntos que hay entre dos islotes. Si la tocas otra vez, pones dos, y a la tercera los quitas.\n\n- El número del islote dice cuántos puentes le tienen que llegar en total, por todos los lados. Por ejemplo, un 3 puede tener dos por un lado y uno por otro.\n- Se pone verde cuando tiene los justos y rojo cuando le sobran.\n- Al acabar, tienes que poder ir andando de un islote a cualquier otro.',
           islas: [[2, 2, 7], [0, 2, 5], [2, 4, 4], [0, 0, 2], [0, 4, 2], [4, 4, 4], [4, 2, 3], [2, 0, 3]],
           pistas: ['Del islote del centro salen 7 puentes y solo puede unirse a cuatro islotes. Casi todos sus puentes son dobles.', 'El 4 de la esquina de abajo a la derecha solo puede unirse a dos islotes: pon dos puentes con cada uno.'],
           explica: 'Lo mejor es empezar por los islotes que casi no tienen opciones, como un 4 que solo puede unirse a otros dos.'
@@ -581,7 +581,7 @@ const NIVELES = (() => {
         },
         {
           tipo: 'puentes', titulo: 'Quince islotes',
-          texto: 'Ahora son quince islotes. Únelos con puentes.\n\n- El número de cada islote dice cuántos puentes salen de él.\n- Entre dos islotes puedes poner un puente o dos.\n- Los puentes van rectos y no se cruzan.\n- Al acabar, tienes que poder ir andando de un islote a cualquier otro.',
+          texto: 'Ahora son quince islotes. Únelos con puentes.\n\nPara poner un puente, toca la línea de puntos que hay entre dos islotes. Si la tocas otra vez, pones dos, y a la tercera los quitas.\n\n- El número del islote dice cuántos puentes le tienen que llegar en total, por todos los lados. Por ejemplo, un 3 puede tener dos por un lado y uno por otro.\n- Se pone verde cuando tiene los justos y rojo cuando le sobran.\n- Los puentes no se pueden cruzar.\n- Al acabar, tienes que poder ir andando de un islote a cualquier otro.',
           islas: [[4, 2, 5], [6, 2, 3], [2, 2, 5], [0, 2, 6], [2, 4, 6], [4, 4, 5], [6, 6, 3], [2, 6, 5], [4, 0, 6], [2, 0, 4], [0, 0, 4], [0, 4, 5], [0, 6, 4], [4, 6, 6], [6, 0, 3]],
           pistas: ['Un 4 en una esquina solo puede unirse a dos islotes, así que lleva dos puentes a cada uno. Hay dos así.', 'Un 6 que solo puede unirse a tres islotes lleva dos puentes a cada uno.'],
           explica: 'Empieza por las esquinas y los bordes. Cada puente que pones deja más claro dónde van los demás.'

@@ -157,7 +157,7 @@ select{min-height:46px;padding:6px 10px;border:3px solid var(--claro);border-rad
 .marcas{fill:none;stroke:var(--gris);stroke-width:3}.aguja{fill:none;stroke:var(--coral);stroke-width:8;stroke-linecap:round}.aguja.larga{stroke:var(--hondo);stroke-width:5}.fig.reloj-g{max-width:230px;margin:auto}.trazos.fina{stroke-width:5}
 
 /* Puentes */
-.puentes{width:min(100%,430px);background:var(--claro);border-radius:22px;touch-action:manipulation}.union{cursor:pointer}.union:focus-visible{outline-offset:-10px}.puentes .guia{stroke:#7fd3cb;stroke-width:2.5;stroke-dasharray:3 7;opacity:.8}.tablas path{stroke:#7a4a32;stroke-width:7}.toca{stroke:transparent;stroke-width:34;fill:none}
+.puentes{width:min(100%,430px);background:var(--claro);border-radius:22px;touch-action:manipulation}.union{cursor:pointer}.union:focus-visible{outline-offset:-10px}.puentes .guia{stroke:#7fd3cb;stroke-width:2.5;stroke-dasharray:3 7;opacity:.8}.tablas rect{fill:#7a4a32}.toca{stroke:transparent;stroke-width:34;fill:none}
 .islote{cursor:pointer}.islote circle{fill:#ffe2a0;stroke:#b47a52;stroke-width:3}.islote text{font:400 23px var(--titulo);fill:var(--tinta)}.islote.ok circle{fill:#74c77c;stroke:#2f7f47}.islote.pasa circle{fill:#ff9d8c;stroke:var(--coral2)}.islote.sel circle{stroke:#fff;stroke-width:5}
 
 /* Escollos */
