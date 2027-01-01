@@ -32,8 +32,11 @@ function baraja(lista) {
   return l;
 }
 const boton = (texto, onclick, clase = '') => crea('button', { type: 'button', className: 'btn ' + clase, onclick }, texto);
-/* Dentro de un SVG, touch-action no funciona en cada pieza: así el dedo arrastra la pieza y no la página */
-const sinDesplazar = g => g.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+/* En iPhone touch-action no siempre llega a los dibujos: así el dedo mueve la pieza y no la página, y se cierra el teclado si estaba abierto */
+const sinDesplazar = g => g.addEventListener('touchstart', e => { e.preventDefault(); if (document.activeElement?.localName === 'input') document.activeElement.blur(); }, { passive: false });
+/* Punto del dibujo que hay debajo del dedo, y píxeles que mide cada unidad. Sin getScreenCTM, que en Safari falla con la página ampliada */
+const enDibujo = (svg, e) => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return { x: v.x + (e.clientX - r.left) * v.width / r.width, y: v.y + (e.clientY - r.top) * v.height / r.height }; };
+const escala = svg => svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
 const listaClaves = claves => crea('ol', { className: 'claves' }, ...claves.map(c => crea('li', {}, c)));
 
 /* ---------- Elegir una opción ---------- */
@@ -69,7 +72,8 @@ PRUEBAS.respuesta = (caja, d, api) => {
     caja.append(crea('div', { className: 'suma', style: `--l:${ancho}`, role: 'img', 'aria-label': `${d.suma[0]} más ${d.suma[1]} igual a ${d.suma[2]}` },
       ...d.suma.map((p, i) => crea('div', {}, crea('b', {}, i === 1 ? '+' : ''), ...[...p.padStart(ancho)].map(c => crea('span', { className: c === ' ' ? 'vacia' : '' }, c))))));
   }
-  const campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', inputMode: d.modo === 'num' ? 'numeric' : 'text', maxLength: 14, 'aria-label': 'Tu respuesta', placeholder: d.ejemplo || (d.modo === 'num' ? 'Número' : 'Palabra') });
+  const campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, enterKeyHint: 'done', inputMode: d.modo === 'num' ? 'numeric' : 'text', maxLength: 14, 'aria-label': 'Tu respuesta', placeholder: d.ejemplo || (d.modo === 'num' ? 'Número' : 'Palabra') });
+  campo.setAttribute('autocorrect', 'off');
   const form = crea('form', { className: 'responder' }, campo, d.unidad ? crea('span', { className: 'unidad' }, d.unidad) : null, crea('button', { className: 'btn coral' }, 'Comprobar'));
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -187,10 +191,10 @@ PRUEBAS.trazo = (caja, d, api) => {
     estado.textContent = act === undefined ? 'Elige el punto de salida.' : !salida && quedan ? `Sin salida, y faltan ${quedan}. Deshaz o reinicia.` : `Líneas por recorrer: ${quedan}`;
   }
   const cerca = e => {
-    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const p = enDibujo(svg, e);
     return d.nodos.findIndex(([x, y]) => Math.hypot(x - p.x, y - p.y) < 28);
   };
-  let baja = false;
+  let baja = false; sinDesplazar(svg);
   svg.addEventListener('pointerdown', e => { baja = true; const i = cerca(e); if (i >= 0) ve(i); });
   svg.addEventListener('pointermove', e => { if (!baja) return; const i = cerca(e); if (i >= 0) ve(i); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { baja = false; }));
@@ -312,7 +316,7 @@ PRUEBAS.atasco = (caja, d, api) => {
       `<g transform="${b.h ? 'translate(4 4)' : `translate(4 ${L + 4}) rotate(-90)`}">${forma} fill="#04303a" opacity=".35" transform="translate(${b.h ? '0 4' : '-4 0'})"/>${forma} fill="${c}"/><rect x="9" y="9" width="${L - 34}" height="24" rx="7" fill="#fff" opacity=".34"/><circle cx="${L - 14}" cy="21" r="4" fill="${propio ? '#ffe66b' : '#0a2e38'}"/></g>`);
     b.g.dataset.id = b.id;
     let ini = null; sinDesplazar(b.g);
-    b.g.addEventListener('pointerdown', e => { if (fin) return; b.g.setPointerCapture(e.pointerId); ini = { p: b.h ? e.clientX : e.clientY, m: margen(b), x: 0, esc: svg.getScreenCTM().a }; });
+    b.g.addEventListener('pointerdown', e => { if (fin) return; b.g.setPointerCapture(e.pointerId); ini = { p: b.h ? e.clientX : e.clientY, m: margen(b), x: 0, esc: escala(svg) }; });
     b.g.addEventListener('pointermove', e => { if (!ini) return; ini.x = Math.max(ini.m[0] * S, Math.min(ini.m[1] * S, ((b.h ? e.clientX : e.clientY) - ini.p) / ini.esc)); sitio(b, ini.x); });
     const suelta = () => { if (!ini) return; const k = Math.round(ini.x / S); ini = null; mueve(b, k); };
     b.g.addEventListener('pointerup', suelta); b.g.addEventListener('pointercancel', suelta);
@@ -424,7 +428,7 @@ PRUEBAS.nonograma = (caja, d, api) => {
     cab.forEach((e, i) => e.classList.toggle('ok', '' + pc[i] === '' + cuenta(colu(lleno, i))));
   }
   const bajo = (x, y) => document.elementFromPoint(x, y)?.closest('.cn');
-  let ult = [0, 0];
+  let ult = [0, 0]; sinDesplazar(tabla);
   tabla.addEventListener('pointerdown', e => { const b = bajo(e.clientX, e.clientY); if (!b) return; ult = [e.clientX, e.clientY]; const { y, x } = b.dataset; pincel = v[y][x] === modo ? 0 : modo; pon(+y, +x, pincel); });
   tabla.addEventListener('pointermove', e => { 
     if (pincel === null) return;

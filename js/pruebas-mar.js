@@ -190,7 +190,7 @@ PRUEBAS.laberinto = (caja, d, api) => {
   }
   /* Con el dedo: arrastrar el barco, o deslizar cuando hay corriente */
   let ini = null;
-  const punto = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const punto = e => enDibujo(svg, e);
   const lleva = e => {
     const p = punto(e); let toco = false;
     for (let k = 0; k < 2 * F && !fin; k++) {
@@ -202,6 +202,7 @@ PRUEBAS.laberinto = (caja, d, api) => {
     }
     if (toco) pinta();
   };
+  sinDesplazar(svg);
   svg.addEventListener('pointerdown', e => { if (fin) return; svg.setPointerCapture(e.pointerId); ini = [e.clientX, e.clientY]; });
   svg.addEventListener('pointermove', e => { if (ini && !corr) lleva(e); });
   svg.addEventListener('pointerup', e => {
@@ -287,7 +288,7 @@ PRUEBAS.encaja = (caja, d, api) => {
     if (p.en && !cabe(p, ...p.en)) p.en = null;
     pinta();
   };
-  const punto = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const punto = e => enDibujo(svg, e);
   ps.forEach(p => {
     let a = null; forma(p); svg.append(p.g); sinDesplazar(p.g);
     p.g.addEventListener('pointerdown', e => {

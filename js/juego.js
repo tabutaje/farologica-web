@@ -231,9 +231,9 @@
     /* Safari en iPhone a veces deja a medias los dibujos que cambian: con este roce invisible los repinta enteros */
     const tocados = new Set(); let par = 0;
     new MutationObserver(l => {
-      for (const m of l) { let e = m.target, g = null; for (; e && e !== caja; e = e.parentNode) if (e.localName === 'svg') g = e; if (g) tocados.add(g); }
+      for (const m of l) { if (m.attributeName === 'style' && m.target.localName === 'svg') continue; let e = m.target, g = null; for (; e && e !== caja; e = e.parentNode) if (e.localName === 'svg') g = e; if (g) tocados.add(g); }
       if (tocados.size) requestAnimationFrame(() => { par ^= 1; tocados.forEach(g => { g.style.opacity = par ? .999 : .998; }); tocados.clear(); });
-    }).observe(caja, { subtree: true, childList: true, attributes: true, attributeFilter: ['d', 'transform', 'class', 'points'] });
+    }).observe(caja, { subtree: true, childList: true, attributes: true, attributeFilter: ['d', 'transform', 'class', 'points', 'style'] });
   }
   function botonPista() {
     const d = NIVELES[nv].pruebas[partida().curso.prueba], q = d.pistas.length - vistas;

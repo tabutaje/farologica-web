@@ -1,7 +1,7 @@
 /* Sonidos hechos al vuelo con Web Audio: no hay archivos que cargar. */
 const SONIDO = (() => {
   let ctx, mar, efectos = true;
-  const abre = () => { try { ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch { /* sin audio */ } return ctx; };
+  const abre = () => { try { ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume()?.catch?.(() => {}); /* en iPhone también puede quedar «interrupted» tras una llamada */ } catch { /* sin audio */ } return ctx; };
   function nota(f, t = 0, dur = .16, tipo = 'triangle', vol = .16, hasta) {
     if (!efectos || !abre()) return;
     const o = ctx.createOscillator(), g = ctx.createGain(), a = ctx.currentTime + t;

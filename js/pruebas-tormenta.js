@@ -10,7 +10,7 @@ function porCasillas(el, F, C, { baja, mueve, sube }) {
   let en = -1, cur = -1, tecla = false;
   const cual = e => { const r = el.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * C), y = Math.floor((e.clientY - r.top) / r.height * F); return x < 0 || y < 0 || x >= C || y >= F ? -1 : y * C + x; };
   const hasta = i => { while (en !== i) { const dy = Math.floor(i / C) - Math.floor(en / C), dx = i % C - en % C; en += Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : Math.sign(dy) * C; mueve?.(en); } };
-  el.style.touchAction = 'none';
+  el.style.touchAction = 'none'; sinDesplazar(el);
   el.addEventListener('pointerdown', e => { const i = cual(e); if (i < 0) return; try { el.setPointerCapture(e.pointerId); } catch { /* prueba automática */ } marca(-1); tecla = false; en = i; baja?.(i); });
   el.addEventListener('pointermove', e => { if (en < 0 || tecla) return; const i = cual(e); if (i >= 0 && i !== en) hasta(i); });
   const suelta = () => { if (en < 0) return; const i = en; en = -1; sube?.(i); };
@@ -114,7 +114,7 @@ PRUEBAS.cajas = (caja, d, api) => {
     yo.style.transform = en(e.j); cs.forEach((g, i) => { g.style.transform = en(e.c[i]); g.classList.toggle('bien-c', M.includes(e.c[i])); });
     estado.textContent = `Cajas en su marca: ${M.filter(m => e.c.includes(m)).length} de ${M.length} · Pasos: ${e.m}`;
   }
-  let ini = null;
+  let ini = null; sinDesplazar(svg);
   svg.addEventListener('pointerdown', v => { svg.setPointerCapture(v.pointerId); ini = [v.clientX, v.clientY]; });
   svg.addEventListener('pointermove', v => { if (!ini) return; const x = v.clientX - ini[0], y = v.clientY - ini[1]; if (Math.max(Math.abs(x), Math.abs(y)) < 34) return; ini = [v.clientX, v.clientY]; sigue(...(Math.abs(x) > Math.abs(y) ? [0, Math.sign(x)] : [Math.sign(y), 0])); });
   ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { ini = null; }));
@@ -166,8 +166,9 @@ PRUEBAS.sopa = (caja, d, api) => {
   svg.innerHTML = '<g class="tachon"></g>' + [...T].map((c, i) => `<text x="${i % n * 50 + 25}" y="${Math.floor(i / n) * 50 + 35}">${c}</text>`).join('');
   const recta = (p, q) => { const dy = Math.floor(q / n) - Math.floor(p / n), dx = q % n - p % n, l = Math.max(Math.abs(dy), Math.abs(dx)); if (dy && dx && Math.abs(dy) !== Math.abs(dx)) return null; return [...Array(l + 1)].map((_, k) => p + k * (Math.sign(dy) * n + Math.sign(dx))); };
   const pals = Object.fromEntries(d.palabras.map(p => [p, crea('span', {}, p)]));
-  const fin = crea('div', { className: 'responder' }), campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', placeholder: 'Palabra', 'aria-label': 'Palabra escondida' });
+  const fin = crea('div', { className: 'responder' }), campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, enterKeyHint: 'done', placeholder: 'Palabra', 'aria-label': 'Palabra escondida' });
   const prueba = () => { const x = campo.value.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').toUpperCase(); if (!x) return; if (x === d.valor) api.ganar(); else api.fallar('No es esa. Lee las letras que sobran fila a fila.'); };
+  campo.setAttribute('autocorrect', 'off');
   campo.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') prueba(); };
   fin.append(campo, boton('Comprobar', prueba, 'coral')); fin.hidden = true;
   const intenta = (p, q) => {
