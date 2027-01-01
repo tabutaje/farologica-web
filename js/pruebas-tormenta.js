@@ -164,7 +164,12 @@ PRUEBAS.sopa = (caja, d, api) => {
   const n = d.tablero.length, T = d.tablero.join(''), hechas = {}; let a = -1, esq = -1; const estado = linea();
   const svg = creaSVG('svg', { viewBox: `0 0 ${n * 50} ${n * 50}`, class: 'cuadricula sopa', 'aria-label': 'Sopa de letras' });
   svg.innerHTML = '<g class="tachon"></g>' + [...T].map((c, i) => `<text x="${i % n * 50 + 25}" y="${Math.floor(i / n) * 50 + 35}">${c}</text>`).join('');
-  const recta = (p, q) => { const dy = Math.floor(q / n) - Math.floor(p / n), dx = q % n - p % n, l = Math.max(Math.abs(dy), Math.abs(dx)); if (dy && dx && Math.abs(dy) !== Math.abs(dx)) return null; return [...Array(l + 1)].map((_, k) => p + k * (Math.sign(dy) * n + Math.sign(dx))); };
+  /* Raya recta más parecida a la que marca el dedo: así no hace falta acertar la casilla justa en las diagonales */
+  const recta = (p, q) => {
+    const y = Math.floor(p / n), x = p % n, dy = Math.floor(q / n) - y, dx = q % n - x, g = Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) * Math.PI / 4, a = Math.round(Math.sin(g)), b = Math.round(Math.cos(g)), r = [p];
+    for (let k = 1; k <= Math.max(Math.abs(dy), Math.abs(dx)); k++) { const f = y + a * k, c = x + b * k; if (f < 0 || c < 0 || f >= n || c >= n) break; r.push(f * n + c); }
+    return r;
+  };
   const pals = Object.fromEntries(d.palabras.map(p => [p, crea('span', {}, p)]));
   const fin = crea('div', { className: 'responder' }), campo = crea('input', { type: 'text', id: 'respuesta', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, enterKeyHint: 'done', placeholder: 'Palabra', 'aria-label': 'Palabra escondida' });
   const prueba = () => { const x = campo.value.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').toUpperCase(); if (!x) return; if (x === d.valor) api.ganar(); else api.fallar('No es esa. Lee las letras que sobran fila a fila.'); };
@@ -172,8 +177,8 @@ PRUEBAS.sopa = (caja, d, api) => {
   campo.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') prueba(); };
   fin.append(campo, boton('Comprobar', prueba, 'coral')); fin.hidden = true;
   const intenta = (p, q) => {
-    const c = recta(p, q); if (!c || c.length < 2) return false; const w = c.map(i => T[i]).join(''), x = [w, [...w].reverse().join('')].find(z => pals[z] && !hechas[z]);
-    if (!x) return false; hechas[x] = c; pals[x].className = 'hecha-s'; api.son('boya', Object.keys(hechas).length % 4); return true;
+    const c = recta(p, q); if (c.length < 2) return false; const w = c.map(i => T[i]).join(''), x = [w, [...w].reverse().join('')].find(z => pals[z] && !hechas[z]);
+    if (!x) { if (c.length > 2) api.aviso('Esa no está en la lista.'); return false; } api.aviso(''); hechas[x] = c; pals[x].className = 'hecha-s'; api.son('boya', Object.keys(hechas).length % 4); return true;
   };
   porCasillas(svg, n, n, {
     baja(i) { a = i; pinta(i); }, mueve(i) { pinta(i); },

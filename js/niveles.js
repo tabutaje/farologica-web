@@ -729,7 +729,7 @@ const NIVELES = (() => {
         {
           tipo: 'sopa', titulo: 'Lo que sobra', valor: 'HORIZONTE', tablero: ['ALUJURBGH', 'COMAREAAR', 'OITIMONVV', 'RDELFINIE', 'SZCORALOL', 'ATNEMROTE', 'RBALLENAR', 'IONANCLAO', 'OTFAROLAE'],
           palabras: ['ANCLA', 'BALLENA', 'BRUJULA', 'CORAL', 'CORSARIO', 'DELFIN', 'FAROLA', 'GAVIOTA', 'MAREA', 'TIMON', 'TORMENTA', 'VELERO'],
-          texto: 'Busca las doce palabras de la lista. Pueden estar tumbadas, de pie, en diagonal o del revés, y van sin tildes.\n\nCuando las tengas todas, las letras que sobran se pondrán rojas. Léelas de izquierda a derecha, empezando por arriba. ¿Qué palabra sale?',
+          texto: 'Busca las doce palabras de la lista. Pueden estar tumbadas o de pie, y algunas están escritas del revés. Van sin tildes.\n\nCuando las tengas todas, las letras que sobran se pondrán rojas. Léelas de izquierda a derecha, empezando por arriba. ¿Qué palabra sale?',
           pistas: ['«Brújula» está en la primera fila, escrita al revés.', '«Tormenta» también va al revés, en la sexta fila.', 'La palabra escondida es algo que ves a lo lejos en el mar y nunca alcanzas.'],
           explica: 'Las nueve letras que sobran forman HORIZONTE.'
         }
